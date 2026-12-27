@@ -1,81 +1,72 @@
-"""Turn the VGChartz title-platform table into tidy, Tableau-ready records."""
-import argparse
-import csv
+"""Run from repository root. Units throughout are millions of copies."""
 import json
-from collections import Counter
-from decimal import Decimal, InvalidOperation
+import sqlite3
 from pathlib import Path
+import pandas as pd
+import numpy as np
 
-REGIONS = {"NA_Sales": "North America", "EU_Sales": "Europe", "JP_Sales": "Japan", "Other_Sales": "Other"}
-REQUIRED = {"Rank", "Name", "Platform", "Year", "Genre", "Publisher", "Global_Sales", *REGIONS}
-FIELDS = ["release_id", "title", "platform", "release_year", "genre", "publisher", "region", "units_millions"]
+OUT = Path('data/processed')
+FIELDS = 'Name Platform Year_of_Release Genre Publisher NA_Sales EU_Sales JP_Sales Other_Sales Global_Sales Critic_Score Critic_Count User_Score User_Count Developer Rating'.split()
+REG = FIELDS[5:9]
+KEY = FIELDS[:3]
 
-def amount(value):
-    try:
-        number = Decimal(value)
-        if not number.is_finite() or number < 0:
-            raise ValueError(value)
-        return number
-    except (InvalidOperation, TypeError):
-        raise ValueError(value)
 
-def prepare(input_file, output_dir):
-    output_dir.mkdir(parents=True, exist_ok=True)
-    counts = Counter()
-    seen = set()
-    totals = Counter()
-    valid = []
-    long = []
-    with input_file.open(encoding="utf-8-sig", newline="") as infile:
-        reader = csv.DictReader(infile)
-        if not REQUIRED.issubset(reader.fieldnames or []):
-            raise ValueError("Missing expected columns: " + ", ".join(sorted(REQUIRED - set(reader.fieldnames or []))))
-        for row in reader:
-            counts["input_rows"] += 1
-            release = row["Rank"].strip()
-            if not release or release in seen:
-                counts["invalid_or_duplicate_rank"] += 1
-                continue
-            if not all(row[x].strip() for x in ("Name", "Platform", "Genre")):
-                counts["missing_dimensions"] += 1
-                continue
-            try:
-                values = {key: amount(row[key]) for key in (*REGIONS, "Global_Sales")}
-            except ValueError:
-                counts["invalid_sales"] += 1
-                continue
-            year = row["Year"].strip()
-            year = int(year) if year.isdigit() and 1980 <= int(year) <= 2016 else ""
-            if not year:
-                counts["missing_or_out_of_scope_year"] += 1
-            if abs(sum(values[key] for key in REGIONS) - values["Global_Sales"]) > Decimal("0.03"):
-                counts["regional_global_difference_over_0_03m"] += 1
-            seen.add(release)
-            counts["retained_releases"] += 1
-            base = dict(release_id=release, title=row["Name"].strip(), platform=row["Platform"].strip(), release_year=year, genre=row["Genre"].strip(), publisher=row["Publisher"].strip() or "Unknown")
-            if base["publisher"] == "N/A":
-                base["publisher"] = "Unknown"
-            valid.append(dict(base, reported_global_units_millions=str(values["Global_Sales"])))
-            for key, region in REGIONS.items():
-                long.append(dict(base, region=region, units_millions=str(values[key])))
-                totals[region] += values[key]
-    if not valid:
-        raise ValueError("Input contains no valid records")
-    for name, rows, fields in [
-        ("regional_sales.csv", long, FIELDS),
-        ("releases.csv", valid, list(valid[0]))
-    ]:
-        with (output_dir / name).open("w", encoding="utf-8", newline="") as outfile:
-            writer = csv.DictWriter(outfile, fieldnames=fields)
-            writer.writeheader()
-            writer.writerows(rows)
-    report = dict(counts, tidy_rows=len(long), regional_totals_millions={key: str(value) for key, value in totals.items()})
-    (output_dir / "quality_report.json").write_text(json.dumps(report, indent=2) + "\n")
-    return report
+def clean(raw):
+    if list(raw) != FIELDS:
+        raise ValueError('Schema changed')
+    x = raw.apply(lambda s: s.str.strip().replace({'':None,'N/A':None,'tbd':None,'Unknown':None}))
+    audit = dict(rows=len(x), exact_duplicates=int(x.duplicated().sum()),
+                 missing=x.isna().sum().to_dict())
+    x = x.dropna(subset=['Name']).copy()
+    for c in FIELDS[5:14]:
+        x[c] = pd.to_numeric(x[c],errors='raise')
+        if (x[c]<0).any() or np.isinf(x[c]).any():
+            raise ValueError(c)
+    if x[FIELDS[5:10]].isna().any().any() or x.Critic_Score.max()>100 or x.User_Score.max()>10:
+        raise ValueError('Invalid volume or score')
+    y = pd.to_numeric(x.Year_of_Release,errors='coerce')
+    audit['outside_window'] = int((y.notna() & ~y.between(1970,2016)).sum())
+    x['Year_of_Release'] = y.where(y.between(1970,2016)).astype('Int64')
+    x.Platform = x.Platform.str.upper().replace({'X360':'XBOX 360','XONE':'XBOX ONE','XB':'XBOX'})
+    x.Genre = x.Genre.str.title().replace({'Role-Playing':'RPG'})
+    x = x.sort_values('Global_Sales',ascending=False,kind='stable')
+    # Suppress undated collisions with dated records.
+    conflict = x.duplicated(KEY[:2],keep=False) & x.Year_of_Release.isna()
+    audit['ambiguous_undated'] = int(conflict.sum())
+    audit['repeat_keys'] = int(x.duplicated(KEY).sum())
+    x = x[~conflict].drop_duplicates(KEY).copy()
+    x['release_id'] = x.index+1
+    x['user100'] = x.User_Score*10
+    x['gap'] = x.user100-x.Critic_Score
+    x['log_sales'] = np.log10(x.Global_Sales)
+    g = x.groupby(['Genre','Platform','Year_of_Release']).Global_Sales
+    x['peers'] = g.transform('size')
+    x['median_m'] = g.transform('median')
+    x['relative'] = (x.Global_Sales/x.median_m).where(x.peers>=10)
+    x['eligible'] = (x.relative.notna() & x.user100.notna() & (x.User_Count>=30)).astype(int)
+    x['quadrant'] = np.where(x.eligible==0,'Insufficient evidence',
+        pd.Series(np.where(x.user100>=80,'High','Below 80'),index=x.index)
+        + np.where(x.relative<1,' / below median',' / at or above median'))
+    delta = (x[REG].sum(axis=1)-x.Global_Sales).round(4)
+    audit.update(releases=len(x), titles=x.Name.nunique(), publishers=x.Publisher.nunique(),
+                 global_m=round(x.Global_Sales.sum(),3), regional_minus_global_m=round(delta.sum(),3),
+                 rounding_differences=int(delta.ne(0).sum()),max_abs_m=float(delta.abs().max()),
+                 final_missing=x.isna().sum().to_dict(),quadrants=x.quadrant.value_counts().to_dict())
+    regions = x.melt(id_vars='release_id',value_vars=REG,var_name='region',value_name='units_m')
+    regions.region = regions.region.str.replace('_Sales','',regex=False)
+    return x.drop(columns=REG),regions,audit
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path)
-    parser.add_argument("output", type=Path)
-    args = parser.parse_args()
-    print(json.dumps(prepare(args.input, args.output), indent=2))
+
+def build():
+    x,r,a = clean(pd.read_csv('data/raw/games.csv',dtype=str,keep_default_na=False))
+    Path('reports/quality.json').write_text(json.dumps(a,indent=2,default=float)+'\n')
+    with sqlite3.connect(OUT/'games.db') as db:
+        for name,frame in [('releases',x),('regional',r)]:
+            frame.to_sql(name,db,index=False,if_exists='replace')
+            frame.to_csv(OUT/(name+'.csv'),index=False,float_format='%.10g')
+        db.execute('CREATE UNIQUE INDEX release_key ON releases(release_id)')
+        db.execute('CREATE UNIQUE INDEX market_key ON regional(release_id, region)')
+
+
+if __name__=='__main__':
+    build()

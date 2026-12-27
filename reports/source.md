@@ -1,0 +1,6 @@
+# Evidence and reuse
+[Rush Kirubi, Video Game Sales with Ratings](https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings) combines VGChartz sales estimates and scraped Metacritic reviews. Snapshot dated 22 December 2016 by filename, updated 30 December per [metadata](https://www.kaggle.com/api/v1/datasets/view/rush4ratio/video-game-sales-with-ratings). The source does not establish complete coverage, matching accuracy, review timing or a probability sample. Platform omissions and different time on market constrain inference. No external joins were made.
+
+Kaggle reports **Unknown** license. Public access does not establish redistribution rights. Keep raw files, row exports, databases and extracts private. Publish only original analysis and code here. Obtain permission before sharing a workbook exposing underlying records.
+
+[Asaniczka’s 2024 alternative](https://www.kaggle.com/datasets/asaniczka/video-game-sales-2024) lists ODC-By attribution terms and wider title coverage, useful for a newer sales-only analysis. Its author explicitly removed user scores due to sparsity. A title join would risk mixing editions, platforms and observation periods. The earlier paired source better answers the reception question.

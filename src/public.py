@@ -31,10 +31,10 @@ p[['Publisher','Percent','GenreHHI','DeviceHHI','Average']].round(3).to_csv(out/
 w.pages={}
 def page(name,items,by='Genre'):
     w.pages[name]=[('Genres' if by=='Genre' else 'Publishers',label,by,metric) for label,metric in items]
-page('01   Overview',[('Worldwide sales   /   millions of units','Millions'),('Share of units   /   2010–16 releases (%)','Recent'),('Releases   /   title and platform','Releases'),('Median sales per release   /   millions','Median')])
-page('02   Markets',[('Japan   /   share of units (%)','JPPercent'),('North America   /   share of units (%)','NAPercent'),('Europe   /   share of units (%)','EUPercent'),('Japan   /   relative to global mix (×)','JPIndex')])
-page('03   Reception',[('Player ratings   /   mean of 100','Players'),('Critic ratings   /   mean of 100','Critics'),('Reviews   /   player coverage (%)','Coverage'),('High scores with below-median sales   /   count','Flagged')])
-page('04   Publishers',[('Worldwide unit share   /   %','Percent'),('Average units per release   /   millions','Average'),('Genre concentration   /   HHI','GenreHHI'),('Platform concentration   /   HHI','DeviceHHI')],'Publisher')
+page('01Overview',[('Worldwide sales   /   millions of units','Millions'),('Share of units   /   2010–16 releases (%)','Recent'),('Releases   /   title and platform','Releases'),('Median sales per release   /   millions','Median')])
+page('02Markets',[('Japan   /   share of units (%)','JPPercent'),('North America   /   share of units (%)','NAPercent'),('Europe   /   share of units (%)','EUPercent'),('Japan   /   relative to global mix (×)','JPIndex')])
+page('03Reception',[('Player ratings   /   mean of 100','Players'),('Critic ratings   /   mean of 100','Critics'),('Reviews   /   player coverage (%)','Coverage'),('High scores with below-median sales   /   count','Flagged')])
+page('04Publishers',[('Worldwide unit share   /   %','Percent'),('Average units per release   /   millions','Average'),('Genre concentration   /   HHI','GenreHHI'),('Platform concentration   /   HHI','DeviceHHI')],'Publisher')
 w.D=out
 root=w.generate(public=True)
 tag=w.tag
@@ -50,8 +50,11 @@ for i,d in enumerate(root.findall('./dashboards/dashboard')):
         z.set('y',str(13500+42500*(j//2)))
         z.set('h','41000')
         z.set('show-title','true')
-        z.set('param','EntireView')
-    banner=tag(zones,'zone',id=5,type_v2='text',type='text',x=0,y=0,w=100000,h=12000)
+    charts=list(zones)
+    zones.clear()
+    layout=tag(zones,'zone',id=6,type_v2='layout-basic',x=0,y=0,w=100000,h=100000)
+    layout.extend(charts)
+    banner=tag(layout,'zone',id=5,type_v2='text',type='text',x=0,y=0,w=100000,h=12000)
     txt=tag(banner,'formatted-text')
     tag(txt,'run',fontsize=13,bold='true',fontcolor='#10364e').text=notes[i]+'\n'
     tag(txt,'run',fontsize=10,fontcolor='#466478').text=['Select a bar at top left to filter. Click again to reset.','Each market sums to 100%. An index of 1 means parity.','30+ reviews and 10+ releases in the same genre, platform and year.','Ten largest publishers by worldwide unit sales.'][i]+'     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016'
@@ -103,5 +106,12 @@ for i,(name,items) in enumerate(w.pages.items()):
             cmd=tag(action,'command',command='tsc:tsl-filter')
             tag(cmd,'param',name='exclude',value=title)
         tag(cmd,'param',name='target',value=name)
+# Keep rich display labels separate from Tableau Server worksheet identifiers.
+names = {label: source + metric for items in w.pages.values()
+         for source, label, _, metric in items}
+for element in root.iter():
+    for attr in ('name', 'worksheet', 'value'):
+        if element.get(attr) in names:
+            element.set(attr, names[element.get(attr)])
 ET.indent(root)
 ET.ElementTree(root).write(out/'Summary.twb',encoding='utf-8',xml_declaration=True)

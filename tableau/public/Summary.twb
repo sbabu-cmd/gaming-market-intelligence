@@ -73,75 +73,75 @@
   <actions>
     <action name="[Action0highlight]" caption="Highlight Genre">
       <activation type="on-hover" auto-clear="true" />
-      <source dashboard="01   Overview" type="sheet" />
+      <source dashboard="01Overview" type="sheet" />
       <command command="tsc:brush">
         <param name="field-captions" value="Genre" />
-        <param name="target" value="01   Overview" />
+        <param name="target" value="01Overview" />
       </command>
     </action>
     <action name="[Action0filter]" caption="Filter Genre">
       <activation type="on-select" auto-clear="true" />
-      <source dashboard="01   Overview" type="sheet" worksheet="Worldwide sales   /   millions of units" />
-      <link caption="Select Genre" delimiter="," escape="\" expression="tsl:01%20%20%20Overview?%5BGenres%5D.%5BGenre%5D~s0=&lt;[Genre]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
+      <source dashboard="01Overview" type="sheet" worksheet="GenresMillions" />
+      <link caption="Select Genre" delimiter="," escape="\" expression="tsl:01Overview?%5BGenres%5D.%5BGenre%5D~s0=&lt;[Genre]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
       <command command="tsc:tsl-filter">
-        <param name="exclude" value="Worldwide sales   /   millions of units" />
-        <param name="target" value="01   Overview" />
+        <param name="exclude" value="GenresMillions" />
+        <param name="target" value="01Overview" />
       </command>
     </action>
     <action name="[Action1highlight]" caption="Highlight Genre">
       <activation type="on-hover" auto-clear="true" />
-      <source dashboard="02   Markets" type="sheet" />
+      <source dashboard="02Markets" type="sheet" />
       <command command="tsc:brush">
         <param name="field-captions" value="Genre" />
-        <param name="target" value="02   Markets" />
+        <param name="target" value="02Markets" />
       </command>
     </action>
     <action name="[Action1filter]" caption="Filter Genre">
       <activation type="on-select" auto-clear="true" />
-      <source dashboard="02   Markets" type="sheet" worksheet="Japan   /   share of units (%)" />
-      <link caption="Select Genre" delimiter="," escape="\" expression="tsl:02%20%20%20Markets?%5BGenres%5D.%5BGenre%5D~s0=&lt;[Genre]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
+      <source dashboard="02Markets" type="sheet" worksheet="GenresJPPercent" />
+      <link caption="Select Genre" delimiter="," escape="\" expression="tsl:02Markets?%5BGenres%5D.%5BGenre%5D~s0=&lt;[Genre]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
       <command command="tsc:tsl-filter">
-        <param name="exclude" value="Japan   /   share of units (%)" />
-        <param name="target" value="02   Markets" />
+        <param name="exclude" value="GenresJPPercent" />
+        <param name="target" value="02Markets" />
       </command>
     </action>
     <action name="[Action2highlight]" caption="Highlight Genre">
       <activation type="on-hover" auto-clear="true" />
-      <source dashboard="03   Reception" type="sheet" />
+      <source dashboard="03Reception" type="sheet" />
       <command command="tsc:brush">
         <param name="field-captions" value="Genre" />
-        <param name="target" value="03   Reception" />
+        <param name="target" value="03Reception" />
       </command>
     </action>
     <action name="[Action2filter]" caption="Filter Genre">
       <activation type="on-select" auto-clear="true" />
-      <source dashboard="03   Reception" type="sheet" worksheet="Player ratings   /   mean of 100" />
-      <link caption="Select Genre" delimiter="," escape="\" expression="tsl:03%20%20%20Reception?%5BGenres%5D.%5BGenre%5D~s0=&lt;[Genre]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
+      <source dashboard="03Reception" type="sheet" worksheet="GenresPlayers" />
+      <link caption="Select Genre" delimiter="," escape="\" expression="tsl:03Reception?%5BGenres%5D.%5BGenre%5D~s0=&lt;[Genre]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
       <command command="tsc:tsl-filter">
-        <param name="exclude" value="Player ratings   /   mean of 100" />
-        <param name="target" value="03   Reception" />
+        <param name="exclude" value="GenresPlayers" />
+        <param name="target" value="03Reception" />
       </command>
     </action>
     <action name="[Action3highlight]" caption="Highlight Publisher">
       <activation type="on-hover" auto-clear="true" />
-      <source dashboard="04   Publishers" type="sheet" />
+      <source dashboard="04Publishers" type="sheet" />
       <command command="tsc:brush">
         <param name="field-captions" value="Publisher" />
-        <param name="target" value="04   Publishers" />
+        <param name="target" value="04Publishers" />
       </command>
     </action>
     <action name="[Action3filter]" caption="Filter Publisher">
       <activation type="on-select" auto-clear="true" />
-      <source dashboard="04   Publishers" type="sheet" worksheet="Worldwide unit share   /   %" />
-      <link caption="Select Publisher" delimiter="," escape="\" expression="tsl:04%20%20%20Publishers?%5BPublishers%5D.%5BPublisher%5D~s0=&lt;[Publisher]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
+      <source dashboard="04Publishers" type="sheet" worksheet="PublishersPercent" />
+      <link caption="Select Publisher" delimiter="," escape="\" expression="tsl:04Publishers?%5BPublishers%5D.%5BPublisher%5D~s0=&lt;[Publisher]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
       <command command="tsc:tsl-filter">
-        <param name="exclude" value="Worldwide unit share   /   %" />
-        <param name="target" value="04   Publishers" />
+        <param name="exclude" value="PublishersPercent" />
+        <param name="target" value="04Publishers" />
       </command>
     </action>
   </actions>
   <worksheets>
-    <worksheet name="Worldwide sales   /   millions of units">
+    <worksheet name="GenresMillions">
       <layout-options>
         <title>
           <formatted-text>
@@ -190,7 +190,7 @@
         <cols>[Genres].[avg:Millions:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Share of units   /   2010–16 releases (%)">
+    <worksheet name="GenresRecent">
       <layout-options>
         <title>
           <formatted-text>
@@ -239,7 +239,7 @@
         <cols>[Genres].[avg:Recent:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Releases   /   title and platform">
+    <worksheet name="GenresReleases">
       <layout-options>
         <title>
           <formatted-text>
@@ -288,7 +288,7 @@
         <cols>[Genres].[avg:Releases:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Median sales per release   /   millions">
+    <worksheet name="GenresMedian">
       <layout-options>
         <title>
           <formatted-text>
@@ -337,7 +337,7 @@
         <cols>[Genres].[avg:Median:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Japan   /   share of units (%)">
+    <worksheet name="GenresJPPercent">
       <layout-options>
         <title>
           <formatted-text>
@@ -386,7 +386,7 @@
         <cols>[Genres].[avg:JPPercent:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="North America   /   share of units (%)">
+    <worksheet name="GenresNAPercent">
       <layout-options>
         <title>
           <formatted-text>
@@ -435,7 +435,7 @@
         <cols>[Genres].[avg:NAPercent:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Europe   /   share of units (%)">
+    <worksheet name="GenresEUPercent">
       <layout-options>
         <title>
           <formatted-text>
@@ -484,7 +484,7 @@
         <cols>[Genres].[avg:EUPercent:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Japan   /   relative to global mix (×)">
+    <worksheet name="GenresJPIndex">
       <layout-options>
         <title>
           <formatted-text>
@@ -533,7 +533,7 @@
         <cols>[Genres].[avg:JPIndex:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Player ratings   /   mean of 100">
+    <worksheet name="GenresPlayers">
       <layout-options>
         <title>
           <formatted-text>
@@ -582,7 +582,7 @@
         <cols>[Genres].[avg:Players:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Critic ratings   /   mean of 100">
+    <worksheet name="GenresCritics">
       <layout-options>
         <title>
           <formatted-text>
@@ -631,7 +631,7 @@
         <cols>[Genres].[avg:Critics:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Reviews   /   player coverage (%)">
+    <worksheet name="GenresCoverage">
       <layout-options>
         <title>
           <formatted-text>
@@ -680,7 +680,7 @@
         <cols>[Genres].[avg:Coverage:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="High scores with below-median sales   /   count">
+    <worksheet name="GenresFlagged">
       <layout-options>
         <title>
           <formatted-text>
@@ -729,7 +729,7 @@
         <cols>[Genres].[avg:Flagged:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Worldwide unit share   /   %">
+    <worksheet name="PublishersPercent">
       <layout-options>
         <title>
           <formatted-text>
@@ -778,7 +778,7 @@
         <cols>[Publishers].[avg:Percent:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Average units per release   /   millions">
+    <worksheet name="PublishersAverage">
       <layout-options>
         <title>
           <formatted-text>
@@ -827,7 +827,7 @@
         <cols>[Publishers].[avg:Average:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Genre concentration   /   HHI">
+    <worksheet name="PublishersGenreHHI">
       <layout-options>
         <title>
           <formatted-text>
@@ -876,7 +876,7 @@
         <cols>[Publishers].[avg:GenreHHI:qk]</cols>
       </table>
     </worksheet>
-    <worksheet name="Platform concentration   /   HHI">
+    <worksheet name="PublishersDeviceHHI">
       <layout-options>
         <title>
           <formatted-text>
@@ -927,168 +927,176 @@
     </worksheet>
   </worksheets>
   <dashboards>
-    <dashboard name="01   Overview">
+    <dashboard name="01Overview">
       <style />
       <size minwidth="1060" maxwidth="1060" minheight="660" maxheight="660" />
       <zones>
-        <zone id="1" name="Worldwide sales   /   millions of units" x="1000" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="2" name="Share of units   /   2010–16 releases (%)" x="50500" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="3" name="Releases   /   title and platform" x="1000" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="4" name="Median sales per release   /   millions" x="50500" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
-          <formatted-text>
-            <run fontsize="13" bold="true" fontcolor="#ffffff">Market overview     /     8.92B units     •     16,715 releases     •     11,562 title names     •     579 publishers
+        <zone id="6" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="1" name="GenresMillions" x="1000" y="13500" w="48500" h="41000" show-title="true" />
+          <zone id="2" name="GenresRecent" x="50500" y="13500" w="48500" h="41000" show-title="true" />
+          <zone id="3" name="GenresReleases" x="1000" y="56000" w="48500" h="41000" show-title="true" />
+          <zone id="4" name="GenresMedian" x="50500" y="56000" w="48500" h="41000" show-title="true" />
+          <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
+            <formatted-text>
+              <run fontsize="13" bold="true" fontcolor="#ffffff">Market overview     /     8.92B units     •     16,715 releases     •     11,562 title names     •     579 publishers
 </run>
-            <run fontsize="10" fontcolor="#97e2da">Select a bar at top left to filter. Click again to reset.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
-          </formatted-text>
-          <zone-style>
-            <format attr="background-color" value="#102e41" />
-            <format attr="padding" value="10" />
-          </zone-style>
+              <run fontsize="10" fontcolor="#97e2da">Select a bar at top left to filter. Click again to reset.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="background-color" value="#102e41" />
+              <format attr="padding" value="10" />
+            </zone-style>
+          </zone>
         </zone>
       </zones>
     </dashboard>
-    <dashboard name="02   Markets">
+    <dashboard name="02Markets">
       <style />
       <size minwidth="1060" maxwidth="1060" minheight="660" maxheight="660" />
       <zones>
-        <zone id="1" name="Japan   /   share of units (%)" x="1000" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="2" name="North America   /   share of units (%)" x="50500" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="3" name="Europe   /   share of units (%)" x="1000" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="4" name="Japan   /   relative to global mix (×)" x="50500" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
-          <formatted-text>
-            <run fontsize="13" bold="true" fontcolor="#ffffff">Regional mix     /     RPGs account for 27.4% of Japanese sales, 2.61 times their global share.
+        <zone id="6" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="1" name="GenresJPPercent" x="1000" y="13500" w="48500" h="41000" show-title="true" />
+          <zone id="2" name="GenresNAPercent" x="50500" y="13500" w="48500" h="41000" show-title="true" />
+          <zone id="3" name="GenresEUPercent" x="1000" y="56000" w="48500" h="41000" show-title="true" />
+          <zone id="4" name="GenresJPIndex" x="50500" y="56000" w="48500" h="41000" show-title="true" />
+          <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
+            <formatted-text>
+              <run fontsize="13" bold="true" fontcolor="#ffffff">Regional mix     /     RPGs account for 27.4% of Japanese sales, 2.61 times their global share.
 </run>
-            <run fontsize="10" fontcolor="#97e2da">Each market sums to 100%. An index of 1 means parity.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
-          </formatted-text>
-          <zone-style>
-            <format attr="background-color" value="#102e41" />
-            <format attr="padding" value="10" />
-          </zone-style>
+              <run fontsize="10" fontcolor="#97e2da">Each market sums to 100%. An index of 1 means parity.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="background-color" value="#102e41" />
+              <format attr="padding" value="10" />
+            </zone-style>
+          </zone>
         </zone>
       </zones>
     </dashboard>
-    <dashboard name="03   Reception">
+    <dashboard name="03Reception">
       <style />
       <size minwidth="1060" maxwidth="1060" minheight="660" maxheight="660" />
       <zones>
-        <zone id="1" name="Player ratings   /   mean of 100" x="1000" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="2" name="Critic ratings   /   mean of 100" x="50500" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="3" name="Reviews   /   player coverage (%)" x="1000" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="4" name="High scores with below-median sales   /   count" x="50500" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
-          <formatted-text>
-            <run fontsize="13" bold="true" fontcolor="#ffffff">Player reception     /     129 of 2,392 eligible releases scored at least 80 but sold below their peer median.
+        <zone id="6" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="1" name="GenresPlayers" x="1000" y="13500" w="48500" h="41000" show-title="true" />
+          <zone id="2" name="GenresCritics" x="50500" y="13500" w="48500" h="41000" show-title="true" />
+          <zone id="3" name="GenresCoverage" x="1000" y="56000" w="48500" h="41000" show-title="true" />
+          <zone id="4" name="GenresFlagged" x="50500" y="56000" w="48500" h="41000" show-title="true" />
+          <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
+            <formatted-text>
+              <run fontsize="13" bold="true" fontcolor="#ffffff">Player reception     /     129 of 2,392 eligible releases scored at least 80 but sold below their peer median.
 </run>
-            <run fontsize="10" fontcolor="#97e2da">30+ reviews and 10+ releases in the same genre, platform and year.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
-          </formatted-text>
-          <zone-style>
-            <format attr="background-color" value="#102e41" />
-            <format attr="padding" value="10" />
-          </zone-style>
+              <run fontsize="10" fontcolor="#97e2da">30+ reviews and 10+ releases in the same genre, platform and year.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="background-color" value="#102e41" />
+              <format attr="padding" value="10" />
+            </zone-style>
+          </zone>
         </zone>
       </zones>
     </dashboard>
-    <dashboard name="04   Publishers">
+    <dashboard name="04Publishers">
       <style />
       <size minwidth="1060" maxwidth="1060" minheight="660" maxheight="660" />
       <zones>
-        <zone id="1" name="Worldwide unit share   /   %" x="1000" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="2" name="Average units per release   /   millions" x="50500" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="3" name="Genre concentration   /   HHI" x="1000" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="4" name="Platform concentration   /   HHI" x="50500" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
-        <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
-          <formatted-text>
-            <run fontsize="13" bold="true" fontcolor="#ffffff">Publisher strategy     /     Higher concentration means greater dependence on fewer genres or platforms.
+        <zone id="6" type-v2="layout-basic" x="0" y="0" w="100000" h="100000">
+          <zone id="1" name="PublishersPercent" x="1000" y="13500" w="48500" h="41000" show-title="true" />
+          <zone id="2" name="PublishersAverage" x="50500" y="13500" w="48500" h="41000" show-title="true" />
+          <zone id="3" name="PublishersGenreHHI" x="1000" y="56000" w="48500" h="41000" show-title="true" />
+          <zone id="4" name="PublishersDeviceHHI" x="50500" y="56000" w="48500" h="41000" show-title="true" />
+          <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
+            <formatted-text>
+              <run fontsize="13" bold="true" fontcolor="#ffffff">Publisher strategy     /     Higher concentration means greater dependence on fewer genres or platforms.
 </run>
-            <run fontsize="10" fontcolor="#97e2da">Ten largest publishers by worldwide unit sales.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
-          </formatted-text>
-          <zone-style>
-            <format attr="background-color" value="#102e41" />
-            <format attr="padding" value="10" />
-          </zone-style>
+              <run fontsize="10" fontcolor="#97e2da">Ten largest publishers by worldwide unit sales.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
+            </formatted-text>
+            <zone-style>
+              <format attr="background-color" value="#102e41" />
+              <format attr="padding" value="10" />
+            </zone-style>
+          </zone>
         </zone>
       </zones>
     </dashboard>
   </dashboards>
   <windows source-height="860">
-    <window name="Worldwide sales   /   millions of units" class="worksheet" hidden="true" />
-    <window name="Share of units   /   2010–16 releases (%)" class="worksheet" hidden="true" />
-    <window name="Releases   /   title and platform" class="worksheet" hidden="true" />
-    <window name="Median sales per release   /   millions" class="worksheet" hidden="true" />
-    <window name="Japan   /   share of units (%)" class="worksheet" hidden="true" />
-    <window name="North America   /   share of units (%)" class="worksheet" hidden="true" />
-    <window name="Europe   /   share of units (%)" class="worksheet" hidden="true" />
-    <window name="Japan   /   relative to global mix (×)" class="worksheet" hidden="true" />
-    <window name="Player ratings   /   mean of 100" class="worksheet" hidden="true" />
-    <window name="Critic ratings   /   mean of 100" class="worksheet" hidden="true" />
-    <window name="Reviews   /   player coverage (%)" class="worksheet" hidden="true" />
-    <window name="High scores with below-median sales   /   count" class="worksheet" hidden="true" />
-    <window name="Worldwide unit share   /   %" class="worksheet" hidden="true" />
-    <window name="Average units per release   /   millions" class="worksheet" hidden="true" />
-    <window name="Genre concentration   /   HHI" class="worksheet" hidden="true" />
-    <window name="Platform concentration   /   HHI" class="worksheet" hidden="true" />
-    <window name="01   Overview" class="dashboard" maximized="true">
+    <window name="GenresMillions" class="worksheet" hidden="true" />
+    <window name="GenresRecent" class="worksheet" hidden="true" />
+    <window name="GenresReleases" class="worksheet" hidden="true" />
+    <window name="GenresMedian" class="worksheet" hidden="true" />
+    <window name="GenresJPPercent" class="worksheet" hidden="true" />
+    <window name="GenresNAPercent" class="worksheet" hidden="true" />
+    <window name="GenresEUPercent" class="worksheet" hidden="true" />
+    <window name="GenresJPIndex" class="worksheet" hidden="true" />
+    <window name="GenresPlayers" class="worksheet" hidden="true" />
+    <window name="GenresCritics" class="worksheet" hidden="true" />
+    <window name="GenresCoverage" class="worksheet" hidden="true" />
+    <window name="GenresFlagged" class="worksheet" hidden="true" />
+    <window name="PublishersPercent" class="worksheet" hidden="true" />
+    <window name="PublishersAverage" class="worksheet" hidden="true" />
+    <window name="PublishersGenreHHI" class="worksheet" hidden="true" />
+    <window name="PublishersDeviceHHI" class="worksheet" hidden="true" />
+    <window name="01Overview" class="dashboard" maximized="true">
       <viewpoints>
-        <viewpoint name="Worldwide sales   /   millions of units">
+        <viewpoint name="GenresMillions">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Share of units   /   2010–16 releases (%)">
+        <viewpoint name="GenresRecent">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Releases   /   title and platform">
+        <viewpoint name="GenresReleases">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Median sales per release   /   millions">
+        <viewpoint name="GenresMedian">
           <zoom type="entire-view" />
         </viewpoint>
       </viewpoints>
     </window>
-    <window name="02   Markets" class="dashboard">
+    <window name="02Markets" class="dashboard">
       <viewpoints>
-        <viewpoint name="Japan   /   share of units (%)">
+        <viewpoint name="GenresJPPercent">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="North America   /   share of units (%)">
+        <viewpoint name="GenresNAPercent">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Europe   /   share of units (%)">
+        <viewpoint name="GenresEUPercent">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Japan   /   relative to global mix (×)">
+        <viewpoint name="GenresJPIndex">
           <zoom type="entire-view" />
         </viewpoint>
       </viewpoints>
     </window>
-    <window name="03   Reception" class="dashboard">
+    <window name="03Reception" class="dashboard">
       <viewpoints>
-        <viewpoint name="Player ratings   /   mean of 100">
+        <viewpoint name="GenresPlayers">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Critic ratings   /   mean of 100">
+        <viewpoint name="GenresCritics">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Reviews   /   player coverage (%)">
+        <viewpoint name="GenresCoverage">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="High scores with below-median sales   /   count">
+        <viewpoint name="GenresFlagged">
           <zoom type="entire-view" />
         </viewpoint>
       </viewpoints>
     </window>
-    <window name="04   Publishers" class="dashboard">
+    <window name="04Publishers" class="dashboard">
       <viewpoints>
-        <viewpoint name="Worldwide unit share   /   %">
+        <viewpoint name="PublishersPercent">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Average units per release   /   millions">
+        <viewpoint name="PublishersAverage">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Genre concentration   /   HHI">
+        <viewpoint name="PublishersGenreHHI">
           <zoom type="entire-view" />
         </viewpoint>
-        <viewpoint name="Platform concentration   /   HHI">
+        <viewpoint name="PublishersDeviceHHI">
           <zoom type="entire-view" />
         </viewpoint>
       </viewpoints>

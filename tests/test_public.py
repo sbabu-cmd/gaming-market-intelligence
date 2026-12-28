@@ -34,3 +34,27 @@ class Public(unittest.TestCase):
                 self.assertIn(c.get('dbname'),z.namelist())
             self.assertEqual(len(root.findall('./dashboards/dashboard')),4)
             self.assertEqual(len(root.findall('./actions/action')),8)
+
+    def test_server_sheet_references(self):
+        with ZipFile('tableau/Gaming Intelligence.twbx') as z:
+            root=ET.fromstring(z.read('Gaming Intelligence.twb'))
+        sheets={s.get('name') for s in root.findall('./worksheets/worksheet')}
+        dashboards={s.get('name') for s in root.findall('./dashboards/dashboard')}
+        self.assertEqual(len(sheets),16)
+        for dashboard in root.findall('./dashboards/dashboard'):
+            layout=dashboard.find("./zones/zone[@type-v2='layout-basic']")
+            self.assertIsNotNone(layout)
+            charts=layout.findall("./zone[@name]")
+            self.assertEqual(len(charts),4)
+            self.assertTrue(all('param' not in chart.attrib for chart in charts))
+        for name in sheets | dashboards:
+            self.assertRegex(name,r'^[A-Za-z0-9]+$')
+        self.assertEqual(sheets,{z.get('name') for z in root.findall('.//zone[@name]')})
+        self.assertEqual(sheets,{v.get('name') for v in root.findall('.//viewpoint')})
+        for action in root.findall('./actions/action'):
+            source=action.find('source')
+            self.assertIn(source.get('dashboard'),dashboards)
+            if source.get('worksheet'):
+                self.assertIn(source.get('worksheet'),sheets)
+                self.assertEqual(action.find(".//param[@name='exclude']").get('value'),source.get('worksheet'))
+                self.assertTrue(action.find('link').get('expression').startswith('tsl:'+source.get('dashboard')+'?'))

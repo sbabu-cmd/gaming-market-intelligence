@@ -49,8 +49,8 @@ dim=set('Name Platform Genre Publisher Developer Rating quadrant region period g
 def tag(parent,key,**attrs):
     return ET.SubElement(parent,key,{k.replace('_','-'):str(v) for k,v in attrs.items()})
 
-def generate():
-    exports()
+def generate(public=False):
+    if not public: exports()
     root=ET.Element('workbook',{'version':'9.0','source-build':'9.0.0','original-version':'9.0','xmlns:user':'http://www.tableausoftware.com/xml/user'})
     sources=tag(root,'datasources')
     sheets=tag(root,'worksheets')
@@ -111,6 +111,7 @@ def generate():
     for group,kind in [(sheets,'worksheet'),(dashboards,'dashboard')]:
         for node in group:
             tag(windows,'window',name=node.get('name'),**{'class':kind})
+    if public: return root
     ET.indent(root)
     ET.ElementTree(root).write('tableau/Intelligence.twb',encoding='utf-8',xml_declaration=True)
 

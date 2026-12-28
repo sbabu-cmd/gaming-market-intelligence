@@ -1,0 +1,1097 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook version="9.0" source-build="9.0.0" original-version="9.0" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <datasources>
+    <datasource name="Genres" inline="true" version="9.0">
+      <connection directory="Data" filename="Genres.csv" class="textscan" server="">
+        <relation name="Genres.csv" table="[Genres.csv]" type="table">
+          <columns header="yes" separator=",">
+            <column datatype="string" name="Genre" ordinal="0" />
+            <column datatype="real" name="Millions" ordinal="1" />
+            <column datatype="integer" name="Releases" ordinal="2" />
+            <column datatype="real" name="Median" ordinal="3" />
+            <column datatype="real" name="Players" ordinal="4" />
+            <column datatype="real" name="Critics" ordinal="5" />
+            <column datatype="integer" name="Paired" ordinal="6" />
+            <column datatype="real" name="Gap" ordinal="7" />
+            <column datatype="integer" name="Eligible" ordinal="8" />
+            <column datatype="real" name="Coverage" ordinal="9" />
+            <column datatype="integer" name="Flagged" ordinal="10" />
+            <column datatype="real" name="Recent" ordinal="11" />
+            <column datatype="real" name="Share" ordinal="12" />
+            <column datatype="real" name="NAPercent" ordinal="13" />
+            <column datatype="real" name="NAIndex" ordinal="14" />
+            <column datatype="real" name="EUPercent" ordinal="15" />
+            <column datatype="real" name="EUIndex" ordinal="16" />
+            <column datatype="real" name="JPPercent" ordinal="17" />
+            <column datatype="real" name="JPIndex" ordinal="18" />
+            <column datatype="real" name="OtherPercent" ordinal="19" />
+            <column datatype="real" name="OtherIndex" ordinal="20" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Millions]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Releases]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Median]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Players]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Critics]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Paired]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Gap]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Eligible]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Coverage]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[Flagged]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Recent]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Share]" role="measure" type="quantitative" />
+      <column datatype="real" name="[NAPercent]" role="measure" type="quantitative" />
+      <column datatype="real" name="[NAIndex]" role="measure" type="quantitative" />
+      <column datatype="real" name="[EUPercent]" role="measure" type="quantitative" />
+      <column datatype="real" name="[EUIndex]" role="measure" type="quantitative" />
+      <column datatype="real" name="[JPPercent]" role="measure" type="quantitative" />
+      <column datatype="real" name="[JPIndex]" role="measure" type="quantitative" />
+      <column datatype="real" name="[OtherPercent]" role="measure" type="quantitative" />
+      <column datatype="real" name="[OtherIndex]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource name="Publishers" inline="true" version="9.0">
+      <connection directory="Data" filename="Publishers.csv" class="textscan" server="">
+        <relation name="Publishers.csv" table="[Publishers.csv]" type="table">
+          <columns header="yes" separator=",">
+            <column datatype="string" name="Publisher" ordinal="0" />
+            <column datatype="real" name="Percent" ordinal="1" />
+            <column datatype="real" name="GenreHHI" ordinal="2" />
+            <column datatype="real" name="DeviceHHI" ordinal="3" />
+            <column datatype="real" name="Average" ordinal="4" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Percent]" role="measure" type="quantitative" />
+      <column datatype="real" name="[GenreHHI]" role="measure" type="quantitative" />
+      <column datatype="real" name="[DeviceHHI]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Average]" role="measure" type="quantitative" />
+    </datasource>
+  </datasources>
+  <actions>
+    <action name="[Action0highlight]" caption="Highlight Genre">
+      <activation type="on-hover" auto-clear="true" />
+      <source dashboard="01   Overview" type="sheet" />
+      <command command="tsc:brush">
+        <param name="field-captions" value="Genre" />
+        <param name="target" value="01   Overview" />
+      </command>
+    </action>
+    <action name="[Action0filter]" caption="Filter Genre">
+      <activation type="on-select" auto-clear="true" />
+      <source dashboard="01   Overview" type="sheet" worksheet="Worldwide sales   /   millions of units" />
+      <link caption="Select Genre" delimiter="," escape="\" expression="tsl:01%20%20%20Overview?%5BGenres%5D.%5BGenre%5D~s0=&lt;[Genre]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
+      <command command="tsc:tsl-filter">
+        <param name="exclude" value="Worldwide sales   /   millions of units" />
+        <param name="target" value="01   Overview" />
+      </command>
+    </action>
+    <action name="[Action1highlight]" caption="Highlight Genre">
+      <activation type="on-hover" auto-clear="true" />
+      <source dashboard="02   Markets" type="sheet" />
+      <command command="tsc:brush">
+        <param name="field-captions" value="Genre" />
+        <param name="target" value="02   Markets" />
+      </command>
+    </action>
+    <action name="[Action1filter]" caption="Filter Genre">
+      <activation type="on-select" auto-clear="true" />
+      <source dashboard="02   Markets" type="sheet" worksheet="Japan   /   share of units (%)" />
+      <link caption="Select Genre" delimiter="," escape="\" expression="tsl:02%20%20%20Markets?%5BGenres%5D.%5BGenre%5D~s0=&lt;[Genre]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
+      <command command="tsc:tsl-filter">
+        <param name="exclude" value="Japan   /   share of units (%)" />
+        <param name="target" value="02   Markets" />
+      </command>
+    </action>
+    <action name="[Action2highlight]" caption="Highlight Genre">
+      <activation type="on-hover" auto-clear="true" />
+      <source dashboard="03   Reception" type="sheet" />
+      <command command="tsc:brush">
+        <param name="field-captions" value="Genre" />
+        <param name="target" value="03   Reception" />
+      </command>
+    </action>
+    <action name="[Action2filter]" caption="Filter Genre">
+      <activation type="on-select" auto-clear="true" />
+      <source dashboard="03   Reception" type="sheet" worksheet="Player ratings   /   mean of 100" />
+      <link caption="Select Genre" delimiter="," escape="\" expression="tsl:03%20%20%20Reception?%5BGenres%5D.%5BGenre%5D~s0=&lt;[Genre]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
+      <command command="tsc:tsl-filter">
+        <param name="exclude" value="Player ratings   /   mean of 100" />
+        <param name="target" value="03   Reception" />
+      </command>
+    </action>
+    <action name="[Action3highlight]" caption="Highlight Publisher">
+      <activation type="on-hover" auto-clear="true" />
+      <source dashboard="04   Publishers" type="sheet" />
+      <command command="tsc:brush">
+        <param name="field-captions" value="Publisher" />
+        <param name="target" value="04   Publishers" />
+      </command>
+    </action>
+    <action name="[Action3filter]" caption="Filter Publisher">
+      <activation type="on-select" auto-clear="true" />
+      <source dashboard="04   Publishers" type="sheet" worksheet="Worldwide unit share   /   %" />
+      <link caption="Select Publisher" delimiter="," escape="\" expression="tsl:04%20%20%20Publishers?%5BPublishers%5D.%5BPublisher%5D~s0=&lt;[Publisher]~na&gt;" include-null="true" multi-select="true" url-escape="true" />
+      <command command="tsc:tsl-filter">
+        <param name="exclude" value="Worldwide unit share   /   %" />
+        <param name="target" value="04   Publishers" />
+      </command>
+    </action>
+  </actions>
+  <worksheets>
+    <worksheet name="Worldwide sales   /   millions of units">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Worldwide sales   /   millions of units</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[Millions]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[Millions]" derivation="Avg" name="[avg:Millions:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:Millions:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:Millions:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:Millions:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Share of units   /   2010–16 releases (%)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Share of units   /   2010–16 releases (%)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[Recent]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[Recent]" derivation="Avg" name="[avg:Recent:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:Recent:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:Recent:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:Recent:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Releases   /   title and platform">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Releases   /   title and platform</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="integer" name="[Releases]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[Releases]" derivation="Avg" name="[avg:Releases:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:Releases:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:Releases:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:Releases:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Median sales per release   /   millions">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Median sales per release   /   millions</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[Median]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[Median]" derivation="Avg" name="[avg:Median:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:Median:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:Median:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#d08426" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:Median:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Japan   /   share of units (%)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Japan   /   share of units (%)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[JPPercent]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[JPPercent]" derivation="Avg" name="[avg:JPPercent:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:JPPercent:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:JPPercent:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:JPPercent:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="North America   /   share of units (%)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">North America   /   share of units (%)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[NAPercent]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[NAPercent]" derivation="Avg" name="[avg:NAPercent:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:NAPercent:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:NAPercent:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:NAPercent:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Europe   /   share of units (%)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Europe   /   share of units (%)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[EUPercent]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[EUPercent]" derivation="Avg" name="[avg:EUPercent:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:EUPercent:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:EUPercent:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:EUPercent:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Japan   /   relative to global mix (×)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Japan   /   relative to global mix (×)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[JPIndex]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[JPIndex]" derivation="Avg" name="[avg:JPIndex:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:JPIndex:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:JPIndex:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#d08426" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:JPIndex:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Player ratings   /   mean of 100">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Player ratings   /   mean of 100</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[Players]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[Players]" derivation="Avg" name="[avg:Players:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:Players:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:Players:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:Players:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Critic ratings   /   mean of 100">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Critic ratings   /   mean of 100</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[Critics]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[Critics]" derivation="Avg" name="[avg:Critics:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:Critics:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:Critics:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:Critics:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Reviews   /   player coverage (%)">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Reviews   /   player coverage (%)</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="real" name="[Coverage]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[Coverage]" derivation="Avg" name="[avg:Coverage:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:Coverage:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:Coverage:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:Coverage:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="High scores with below-median sales   /   count">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">High scores with below-median sales   /   count</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Genres" />
+          </datasources>
+          <datasource-dependencies datasource="Genres">
+            <column datatype="integer" name="[Flagged]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[Flagged]" derivation="Avg" name="[avg:Flagged:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Genres].[avg:Flagged:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Genres].[avg:Flagged:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#d08426" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Genres].[none:Genre:nk]</rows>
+        <cols>[Genres].[avg:Flagged:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Worldwide unit share   /   %">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Worldwide unit share   /   %</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Publishers" />
+          </datasources>
+          <datasource-dependencies datasource="Publishers">
+            <column datatype="real" name="[Percent]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+            <column-instance column="[Percent]" derivation="Avg" name="[avg:Percent:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Publisher]" derivation="None" name="[none:Publisher:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Publishers].[avg:Percent:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Publishers].[avg:Percent:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Publishers].[none:Publisher:nk]</rows>
+        <cols>[Publishers].[avg:Percent:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Average units per release   /   millions">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Average units per release   /   millions</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Publishers" />
+          </datasources>
+          <datasource-dependencies datasource="Publishers">
+            <column datatype="real" name="[Average]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+            <column-instance column="[Average]" derivation="Avg" name="[avg:Average:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Publisher]" derivation="None" name="[none:Publisher:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Publishers].[avg:Average:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Publishers].[avg:Average:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Publishers].[none:Publisher:nk]</rows>
+        <cols>[Publishers].[avg:Average:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Genre concentration   /   HHI">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Genre concentration   /   HHI</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Publishers" />
+          </datasources>
+          <datasource-dependencies datasource="Publishers">
+            <column datatype="real" name="[GenreHHI]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+            <column-instance column="[GenreHHI]" derivation="Avg" name="[avg:GenreHHI:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Publisher]" derivation="None" name="[none:Publisher:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Publishers].[avg:GenreHHI:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Publishers].[avg:GenreHHI:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#157e80" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Publishers].[none:Publisher:nk]</rows>
+        <cols>[Publishers].[avg:GenreHHI:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Platform concentration   /   HHI">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run fontcolor="#10364e" fontsize="12" bold="true">Platform concentration   /   HHI</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="Publishers" />
+          </datasources>
+          <datasource-dependencies datasource="Publishers">
+            <column datatype="real" name="[DeviceHHI]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+            <column-instance column="[DeviceHHI]" derivation="Avg" name="[avg:DeviceHHI:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Publisher]" derivation="None" name="[none:Publisher:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#f5f9fa" />
+          </style-rule>
+          <style-rule element="axis">
+            <format attr="display" scope="cols" field="[Publishers].[avg:DeviceHHI:qk]" value="false" class="0" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings>
+              <text column="[Publishers].[avg:DeviceHHI:qk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="mark-color" value="#d08426" />
+                <format attr="mark-labels-show" value="true" />
+                <format attr="mark-labels-cull" value="true" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[Publishers].[none:Publisher:nk]</rows>
+        <cols>[Publishers].[avg:DeviceHHI:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="01   Overview">
+      <style />
+      <size minwidth="1060" maxwidth="1060" minheight="660" maxheight="660" />
+      <zones>
+        <zone id="1" name="Worldwide sales   /   millions of units" x="1000" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="2" name="Share of units   /   2010–16 releases (%)" x="50500" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="3" name="Releases   /   title and platform" x="1000" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="4" name="Median sales per release   /   millions" x="50500" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
+          <formatted-text>
+            <run fontsize="13" bold="true" fontcolor="#ffffff">Market overview     /     8.92B units     •     16,715 releases     •     11,562 title names     •     579 publishers
+</run>
+            <run fontsize="10" fontcolor="#97e2da">Select a bar at top left to filter. Click again to reset.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
+          </formatted-text>
+          <zone-style>
+            <format attr="background-color" value="#102e41" />
+            <format attr="padding" value="10" />
+          </zone-style>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name="02   Markets">
+      <style />
+      <size minwidth="1060" maxwidth="1060" minheight="660" maxheight="660" />
+      <zones>
+        <zone id="1" name="Japan   /   share of units (%)" x="1000" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="2" name="North America   /   share of units (%)" x="50500" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="3" name="Europe   /   share of units (%)" x="1000" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="4" name="Japan   /   relative to global mix (×)" x="50500" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
+          <formatted-text>
+            <run fontsize="13" bold="true" fontcolor="#ffffff">Regional mix     /     RPGs account for 27.4% of Japanese sales, 2.61 times their global share.
+</run>
+            <run fontsize="10" fontcolor="#97e2da">Each market sums to 100%. An index of 1 means parity.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
+          </formatted-text>
+          <zone-style>
+            <format attr="background-color" value="#102e41" />
+            <format attr="padding" value="10" />
+          </zone-style>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name="03   Reception">
+      <style />
+      <size minwidth="1060" maxwidth="1060" minheight="660" maxheight="660" />
+      <zones>
+        <zone id="1" name="Player ratings   /   mean of 100" x="1000" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="2" name="Critic ratings   /   mean of 100" x="50500" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="3" name="Reviews   /   player coverage (%)" x="1000" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="4" name="High scores with below-median sales   /   count" x="50500" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
+          <formatted-text>
+            <run fontsize="13" bold="true" fontcolor="#ffffff">Player reception     /     129 of 2,392 eligible releases scored at least 80 but sold below their peer median.
+</run>
+            <run fontsize="10" fontcolor="#97e2da">30+ reviews and 10+ releases in the same genre, platform and year.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
+          </formatted-text>
+          <zone-style>
+            <format attr="background-color" value="#102e41" />
+            <format attr="padding" value="10" />
+          </zone-style>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name="04   Publishers">
+      <style />
+      <size minwidth="1060" maxwidth="1060" minheight="660" maxheight="660" />
+      <zones>
+        <zone id="1" name="Worldwide unit share   /   %" x="1000" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="2" name="Average units per release   /   millions" x="50500" y="13500" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="3" name="Genre concentration   /   HHI" x="1000" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="4" name="Platform concentration   /   HHI" x="50500" y="56000" w="48500" h="41000" show-title="true" param="EntireView" />
+        <zone id="5" type-v2="text" type="text" x="0" y="0" w="100000" h="12000">
+          <formatted-text>
+            <run fontsize="13" bold="true" fontcolor="#ffffff">Publisher strategy     /     Higher concentration means greater dependence on fewer genres or platforms.
+</run>
+            <run fontsize="10" fontcolor="#97e2da">Ten largest publishers by worldwide unit sales.     •     VGChartz / Metacritic via Rush Kirubi, Dec 2016</run>
+          </formatted-text>
+          <zone-style>
+            <format attr="background-color" value="#102e41" />
+            <format attr="padding" value="10" />
+          </zone-style>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height="860">
+    <window name="Worldwide sales   /   millions of units" class="worksheet" hidden="true" />
+    <window name="Share of units   /   2010–16 releases (%)" class="worksheet" hidden="true" />
+    <window name="Releases   /   title and platform" class="worksheet" hidden="true" />
+    <window name="Median sales per release   /   millions" class="worksheet" hidden="true" />
+    <window name="Japan   /   share of units (%)" class="worksheet" hidden="true" />
+    <window name="North America   /   share of units (%)" class="worksheet" hidden="true" />
+    <window name="Europe   /   share of units (%)" class="worksheet" hidden="true" />
+    <window name="Japan   /   relative to global mix (×)" class="worksheet" hidden="true" />
+    <window name="Player ratings   /   mean of 100" class="worksheet" hidden="true" />
+    <window name="Critic ratings   /   mean of 100" class="worksheet" hidden="true" />
+    <window name="Reviews   /   player coverage (%)" class="worksheet" hidden="true" />
+    <window name="High scores with below-median sales   /   count" class="worksheet" hidden="true" />
+    <window name="Worldwide unit share   /   %" class="worksheet" hidden="true" />
+    <window name="Average units per release   /   millions" class="worksheet" hidden="true" />
+    <window name="Genre concentration   /   HHI" class="worksheet" hidden="true" />
+    <window name="Platform concentration   /   HHI" class="worksheet" hidden="true" />
+    <window name="01   Overview" class="dashboard" maximized="true">
+      <viewpoints>
+        <viewpoint name="Worldwide sales   /   millions of units">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Share of units   /   2010–16 releases (%)">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Releases   /   title and platform">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Median sales per release   /   millions">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+    </window>
+    <window name="02   Markets" class="dashboard">
+      <viewpoints>
+        <viewpoint name="Japan   /   share of units (%)">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="North America   /   share of units (%)">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Europe   /   share of units (%)">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Japan   /   relative to global mix (×)">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+    </window>
+    <window name="03   Reception" class="dashboard">
+      <viewpoints>
+        <viewpoint name="Player ratings   /   mean of 100">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Critic ratings   /   mean of 100">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Reviews   /   player coverage (%)">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="High scores with below-median sales   /   count">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+    </window>
+    <window name="04   Publishers" class="dashboard">
+      <viewpoints>
+        <viewpoint name="Worldwide unit share   /   %">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Average units per release   /   millions">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Genre concentration   /   HHI">
+          <zoom type="entire-view" />
+        </viewpoint>
+        <viewpoint name="Platform concentration   /   HHI">
+          <zoom type="entire-view" />
+        </viewpoint>
+      </viewpoints>
+    </window>
+  </windows>
+</workbook>

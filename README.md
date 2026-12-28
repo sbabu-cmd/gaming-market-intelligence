@@ -6,6 +6,22 @@ I used Python, SQL and Tableau to explore where a publisher might test a localiz
 
 [Executive brief](reports/executive.md) · [Statistical notebook](notebooks/reception.ipynb) · [Source and rights](reports/source.md) · [Dictionary](reports/dictionary.md) · [Quality report](reports/quality.json)
 
+## Explore the four Tableau dashboards
+
+[Download the Tableau workbook](tableau/Gaming%20Intelligence.twbx) · [Inspect the summary data and build instructions](tableau/public/) · [Validation notes](reports/tableau.md)
+
+Try selecting **RPG** in the upper-left chart on the Markets tab. The other charts narrow to that genre while keeping each region’s total as the denominator. Click the same bar again to bring the other genres back.
+
+| [Overview](assets/overview.jpg) | [Regional markets](assets/markets.jpg) |
+|---|---|
+| ![Worldwide volume and typical release size](assets/overview.jpg) | ![Genre shares by market](assets/markets.jpg) |
+| **[Consumer reception](assets/reception.jpg)** | **[Publisher strategy](assets/publishers.jpg)** |
+| ![Ratings and review coverage](assets/reception.jpg) | ![Publisher exposure by genre and platform](assets/publishers.jpg) |
+
+The workbook uses 12 genre summaries and 10 publisher summaries. The [source license](reports/source.md) is unknown, so individual games stay in the local analysis. For example, SQL query 08 returns individual leads locally while the Reception dashboard shows how many qualify in each genre.
+
+## How regional demand changed
+
 ![RPG share by release cohort in Japan and North America](assets/cohorts.svg)
 
 ## Decisions supported
@@ -29,9 +45,9 @@ flowchart LR
  E --> F
  C --> G[NumPy and pandas statistics]
  G --> H[Notebook and reports]
- F --> I[Local Tableau CSVs]
+ F --> I[Genre and publisher summaries]
  C --> I
- I --> J[Tableau XML draft]
+ I --> J[Packaged Tableau dashboards]
 ```
 
 **Why split the data?** A game released on two platforms counts as two releases. Keeping regional sales in a separate table lets us compare four markets without counting each release’s worldwide sales four times.
@@ -94,9 +110,3 @@ python -m unittest discover -s tests -v
 ```
 
 If Kaggle requires sign-in, download the [source ZIP](https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings), extract the December 22 CSV as data/raw/games.csv and verify its SHA-256 against src/acquire.py. Each [SQL file](sql) writes a matching local CSV through query.py. To inspect one directly run `sqlite3 -header -column data/processed/games.db < sql/01_affinity.sql`. Never commit generated data.
-
-## Tableau status
-
-[Workbook draft](tableau/Intelligence.twb) · [Authoring instructions, formulas and QA](tableau/dashboard.md)
-
-The XML generator produces four layouts with 16 worksheet definitions. Local source paths may require reconnection. Desktop compatibility, KPI additions, controls, action wiring, screenshots and Tableau Public publication remain pending. The figure above is a report graphic. No Tableau Public URL is available. Keep game-level data private pending redistribution clearance.

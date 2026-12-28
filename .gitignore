@@ -10,3 +10,6 @@ data/processed/*
 *.hyper
 .ipynb_checkpoints/
 .venv/
+
+*.twbr
+!tableau/Gaming Intelligence.twbx

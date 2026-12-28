@@ -1,0 +1,930 @@
+<?xml version='1.0' encoding='utf-8'?>
+<workbook version="9.0" source-build="9.0.0" original-version="9.0" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <datasources>
+    <datasource name="03_publishers" inline="true" version="9.0">
+      <connection directory="../data/processed" filename="03_publishers.csv" class="textscan" server="">
+        <relation name="03_publishers.csv" table="[03_publishers.csv]" type="table">
+          <columns header="yes" separator=",">
+            <column datatype="string" name="region" ordinal="0" />
+            <column datatype="string" name="Publisher" ordinal="1" />
+            <column datatype="real" name="m" ordinal="2" />
+            <column datatype="real" name="share" ordinal="3" />
+            <column datatype="real" name="hhi" ordinal="4" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[region]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+      <column datatype="real" name="[m]" role="measure" type="quantitative" />
+      <column datatype="real" name="[share]" role="measure" type="quantitative" />
+      <column datatype="real" name="[hhi]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource name="catalog" inline="true" version="9.0">
+      <connection directory="../data/processed" filename="catalog.csv" class="textscan" server="">
+        <relation name="catalog.csv" table="[catalog.csv]" type="table">
+          <columns header="yes" separator=",">
+            <column datatype="string" name="Name" ordinal="0" />
+            <column datatype="string" name="Platform" ordinal="1" />
+            <column datatype="real" name="Year_of_Release" ordinal="2" />
+            <column datatype="string" name="Genre" ordinal="3" />
+            <column datatype="string" name="Publisher" ordinal="4" />
+            <column datatype="real" name="Global_Sales" ordinal="5" />
+            <column datatype="real" name="Critic_Score" ordinal="6" />
+            <column datatype="real" name="Critic_Count" ordinal="7" />
+            <column datatype="real" name="User_Score" ordinal="8" />
+            <column datatype="real" name="User_Count" ordinal="9" />
+            <column datatype="string" name="Developer" ordinal="10" />
+            <column datatype="string" name="Rating" ordinal="11" />
+            <column datatype="integer" name="release_id" ordinal="12" />
+            <column datatype="real" name="user100" ordinal="13" />
+            <column datatype="real" name="gap" ordinal="14" />
+            <column datatype="real" name="log_sales" ordinal="15" />
+            <column datatype="real" name="peers" ordinal="16" />
+            <column datatype="real" name="median_m" ordinal="17" />
+            <column datatype="real" name="relative" ordinal="18" />
+            <column datatype="integer" name="eligible" ordinal="19" />
+            <column datatype="string" name="quadrant" ordinal="20" />
+            <column datatype="string" name="gap_bin" ordinal="21" />
+            <column datatype="string" name="release_label" ordinal="22" />
+            <column datatype="string" name="period" ordinal="23" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[Name]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Platform]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Year_of_Release]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Global_Sales]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Critic_Score]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Critic_Count]" role="measure" type="quantitative" />
+      <column datatype="real" name="[User_Score]" role="measure" type="quantitative" />
+      <column datatype="real" name="[User_Count]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Developer]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Rating]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[release_id]" role="measure" type="quantitative" />
+      <column datatype="real" name="[user100]" role="measure" type="quantitative" />
+      <column datatype="real" name="[gap]" role="measure" type="quantitative" />
+      <column datatype="real" name="[log_sales]" role="measure" type="quantitative" />
+      <column datatype="real" name="[peers]" role="measure" type="quantitative" />
+      <column datatype="real" name="[median_m]" role="measure" type="quantitative" />
+      <column datatype="real" name="[relative]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[eligible]" role="measure" type="quantitative" />
+      <column datatype="string" name="[quadrant]" role="dimension" type="nominal" />
+      <column datatype="string" name="[gap_bin]" role="dimension" type="nominal" />
+      <column datatype="string" name="[release_label]" role="dimension" type="nominal" />
+      <column datatype="string" name="[period]" role="dimension" type="nominal" />
+    </datasource>
+    <datasource name="leaders" inline="true" version="9.0">
+      <connection directory="../data/processed" filename="leaders.csv" class="textscan" server="">
+        <relation name="leaders.csv" table="[leaders.csv]" type="table">
+          <columns header="yes" separator=",">
+            <column datatype="string" name="Publisher" ordinal="0" />
+            <column datatype="integer" name="releases" ordinal="1" />
+            <column datatype="real" name="m" ordinal="2" />
+            <column datatype="real" name="share" ordinal="3" />
+            <column datatype="real" name="genre_hhi" ordinal="4" />
+            <column datatype="real" name="platform_hhi" ordinal="5" />
+            <column datatype="real" name="mean_m" ordinal="6" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[releases]" role="measure" type="quantitative" />
+      <column datatype="real" name="[m]" role="measure" type="quantitative" />
+      <column datatype="real" name="[share]" role="measure" type="quantitative" />
+      <column datatype="real" name="[genre_hhi]" role="measure" type="quantitative" />
+      <column datatype="real" name="[platform_hhi]" role="measure" type="quantitative" />
+      <column datatype="real" name="[mean_m]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource name="markets" inline="true" version="9.0">
+      <connection directory="../data/processed" filename="markets.csv" class="textscan" server="">
+        <relation name="markets.csv" table="[markets.csv]" type="table">
+          <columns header="yes" separator=",">
+            <column datatype="integer" name="release_id" ordinal="0" />
+            <column datatype="string" name="region" ordinal="1" />
+            <column datatype="real" name="units_m" ordinal="2" />
+            <column datatype="string" name="Name" ordinal="3" />
+            <column datatype="string" name="Platform" ordinal="4" />
+            <column datatype="real" name="Year_of_Release" ordinal="5" />
+            <column datatype="string" name="Genre" ordinal="6" />
+            <column datatype="string" name="Publisher" ordinal="7" />
+            <column datatype="real" name="Critic_Score" ordinal="8" />
+            <column datatype="real" name="Critic_Count" ordinal="9" />
+            <column datatype="real" name="User_Score" ordinal="10" />
+            <column datatype="real" name="User_Count" ordinal="11" />
+            <column datatype="string" name="Developer" ordinal="12" />
+            <column datatype="string" name="Rating" ordinal="13" />
+            <column datatype="real" name="user100" ordinal="14" />
+            <column datatype="real" name="gap" ordinal="15" />
+            <column datatype="real" name="log_sales" ordinal="16" />
+            <column datatype="real" name="peers" ordinal="17" />
+            <column datatype="real" name="median_m" ordinal="18" />
+            <column datatype="real" name="relative" ordinal="19" />
+            <column datatype="integer" name="eligible" ordinal="20" />
+            <column datatype="string" name="quadrant" ordinal="21" />
+            <column datatype="real" name="local_share" ordinal="22" />
+            <column datatype="real" name="location_quotient" ordinal="23" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="integer" name="[release_id]" role="measure" type="quantitative" />
+      <column datatype="string" name="[region]" role="dimension" type="nominal" />
+      <column datatype="real" name="[units_m]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Name]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Platform]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Year_of_Release]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+      <column datatype="real" name="[Critic_Score]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Critic_Count]" role="measure" type="quantitative" />
+      <column datatype="real" name="[User_Score]" role="measure" type="quantitative" />
+      <column datatype="real" name="[User_Count]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Developer]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Rating]" role="dimension" type="nominal" />
+      <column datatype="real" name="[user100]" role="measure" type="quantitative" />
+      <column datatype="real" name="[gap]" role="measure" type="quantitative" />
+      <column datatype="real" name="[log_sales]" role="measure" type="quantitative" />
+      <column datatype="real" name="[peers]" role="measure" type="quantitative" />
+      <column datatype="real" name="[median_m]" role="measure" type="quantitative" />
+      <column datatype="real" name="[relative]" role="measure" type="quantitative" />
+      <column datatype="integer" name="[eligible]" role="measure" type="quantitative" />
+      <column datatype="string" name="[quadrant]" role="dimension" type="nominal" />
+      <column datatype="real" name="[local_share]" role="measure" type="quantitative" />
+      <column datatype="real" name="[location_quotient]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource name="shortlist" inline="true" version="9.0">
+      <connection directory="../data/processed" filename="shortlist.csv" class="textscan" server="">
+        <relation name="shortlist.csv" table="[shortlist.csv]" type="table">
+          <columns header="yes" separator=",">
+            <column datatype="string" name="Name" ordinal="0" />
+            <column datatype="string" name="Platform" ordinal="1" />
+            <column datatype="integer" name="Year_of_Release" ordinal="2" />
+            <column datatype="string" name="Genre" ordinal="3" />
+            <column datatype="real" name="user100" ordinal="4" />
+            <column datatype="real" name="User_Count" ordinal="5" />
+            <column datatype="real" name="Global_Sales" ordinal="6" />
+            <column datatype="real" name="median_m" ordinal="7" />
+            <column datatype="real" name="relative" ordinal="8" />
+            <column datatype="real" name="peers" ordinal="9" />
+            <column datatype="string" name="release_label" ordinal="10" />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype="string" name="[Name]" role="dimension" type="nominal" />
+      <column datatype="string" name="[Platform]" role="dimension" type="nominal" />
+      <column datatype="integer" name="[Year_of_Release]" role="measure" type="quantitative" />
+      <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+      <column datatype="real" name="[user100]" role="measure" type="quantitative" />
+      <column datatype="real" name="[User_Count]" role="measure" type="quantitative" />
+      <column datatype="real" name="[Global_Sales]" role="measure" type="quantitative" />
+      <column datatype="real" name="[median_m]" role="measure" type="quantitative" />
+      <column datatype="real" name="[relative]" role="measure" type="quantitative" />
+      <column datatype="real" name="[peers]" role="measure" type="quantitative" />
+      <column datatype="string" name="[release_label]" role="dimension" type="nominal" />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Genre · million units">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Genre · million units</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="catalog" />
+          </datasources>
+          <datasource-dependencies datasource="catalog">
+            <column datatype="real" name="[Global_Sales]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column-instance column="[Global_Sales]" derivation="Sum" name="[sum:Global_Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[catalog].[none:Genre:nk]</rows>
+        <cols>[catalog].[sum:Global_Sales:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Platform · million units">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Platform · million units</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="catalog" />
+          </datasources>
+          <datasource-dependencies datasource="catalog">
+            <column datatype="real" name="[Global_Sales]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Platform]" role="dimension" type="nominal" />
+            <column-instance column="[Global_Sales]" derivation="Sum" name="[sum:Global_Sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Platform]" derivation="None" name="[none:Platform:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[catalog].[none:Platform:nk]</rows>
+        <cols>[catalog].[sum:Global_Sales:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Regional volume · millions">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Regional volume · millions</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="markets" />
+          </datasources>
+          <datasource-dependencies datasource="markets">
+            <column datatype="real" name="[units_m]" role="measure" type="quantitative" />
+            <column datatype="string" name="[region]" role="dimension" type="nominal" />
+            <column-instance column="[units_m]" derivation="Sum" name="[sum:units_m:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[region]" derivation="None" name="[none:region:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[markets].[none:region:nk]</rows>
+        <cols>[markets].[sum:units_m:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Release cohorts · million units">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Release cohorts · million units</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="catalog" />
+          </datasources>
+          <datasource-dependencies datasource="catalog">
+            <column datatype="string" name="[period]" role="dimension" type="nominal" />
+            <column datatype="real" name="[Global_Sales]" role="measure" type="quantitative" />
+            <column-instance column="[period]" derivation="None" name="[none:period:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Global_Sales]" derivation="Sum" name="[sum:Global_Sales:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[catalog].[sum:Global_Sales:qk]</rows>
+        <cols>[catalog].[none:period:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Genre share · fraction">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Genre share · fraction</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="markets" />
+          </datasources>
+          <datasource-dependencies datasource="markets">
+            <column datatype="string" name="[region]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column datatype="real" name="[local_share]" role="measure" type="quantitative" />
+            <column-instance column="[region]" derivation="None" name="[none:region:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+            <column-instance column="[local_share]" derivation="Avg" name="[avg:local_share:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Square" />
+            <encodings>
+              <color column="[markets].[avg:local_share:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[markets].[none:Genre:nk]</rows>
+        <cols>[markets].[none:region:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Relative affinity · 1 means parity">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Relative affinity · 1 means parity</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="markets" />
+          </datasources>
+          <datasource-dependencies datasource="markets">
+            <column datatype="string" name="[region]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Genre]" role="dimension" type="nominal" />
+            <column datatype="real" name="[location_quotient]" role="measure" type="quantitative" />
+            <column-instance column="[region]" derivation="None" name="[none:region:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Genre]" derivation="None" name="[none:Genre:nk]" pivot="key" type="nominal" />
+            <column-instance column="[location_quotient]" derivation="Avg" name="[avg:location_quotient:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Square" />
+            <encodings>
+              <color column="[markets].[avg:location_quotient:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[markets].[none:Genre:nk]</rows>
+        <cols>[markets].[none:region:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Platform units · millions">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Platform units · millions</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="markets" />
+          </datasources>
+          <datasource-dependencies datasource="markets">
+            <column datatype="string" name="[region]" role="dimension" type="nominal" />
+            <column datatype="string" name="[Platform]" role="dimension" type="nominal" />
+            <column datatype="real" name="[units_m]" role="measure" type="quantitative" />
+            <column-instance column="[region]" derivation="None" name="[none:region:nk]" pivot="key" type="nominal" />
+            <column-instance column="[Platform]" derivation="None" name="[none:Platform:nk]" pivot="key" type="nominal" />
+            <column-instance column="[units_m]" derivation="Sum" name="[sum:units_m:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Square" />
+            <encodings>
+              <color column="[markets].[sum:units_m:qk]" />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[markets].[none:Platform:nk]</rows>
+        <cols>[markets].[none:region:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Publisher concentration · HHI">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Publisher concentration · HHI</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="03_publishers" />
+          </datasources>
+          <datasource-dependencies datasource="03_publishers">
+            <column datatype="real" name="[hhi]" role="measure" type="quantitative" />
+            <column datatype="string" name="[region]" role="dimension" type="nominal" />
+            <column-instance column="[hhi]" derivation="Avg" name="[avg:hhi:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[region]" derivation="None" name="[none:region:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[03_publishers].[none:region:nk]</rows>
+        <cols>[03_publishers].[avg:hhi:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Users vs critics · points">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Users vs critics · points</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="catalog" />
+          </datasources>
+          <datasource-dependencies datasource="catalog">
+            <column datatype="real" name="[Critic_Score]" role="measure" type="quantitative" />
+            <column datatype="real" name="[user100]" role="measure" type="quantitative" />
+            <column datatype="string" name="[release_label]" role="dimension" type="nominal" />
+            <column-instance column="[Critic_Score]" derivation="Avg" name="[avg:Critic_Score:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[user100]" derivation="Avg" name="[avg:user100:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[release_label]" derivation="None" name="[none:release_label:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Circle" />
+            <encodings>
+              <lod column="[catalog].[none:release_label:nk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[catalog].[avg:user100:qk]</rows>
+        <cols>[catalog].[avg:Critic_Score:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Log10 million units vs users">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Log10 million units vs users</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="catalog" />
+          </datasources>
+          <datasource-dependencies datasource="catalog">
+            <column datatype="real" name="[user100]" role="measure" type="quantitative" />
+            <column datatype="real" name="[log_sales]" role="measure" type="quantitative" />
+            <column datatype="string" name="[release_label]" role="dimension" type="nominal" />
+            <column-instance column="[user100]" derivation="Avg" name="[avg:user100:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[log_sales]" derivation="Avg" name="[avg:log_sales:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[release_label]" derivation="None" name="[none:release_label:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Circle" />
+            <encodings>
+              <lod column="[catalog].[none:release_label:nk]" />
+            </encodings>
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[catalog].[avg:log_sales:qk]</rows>
+        <cols>[catalog].[avg:user100:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="User minus critic · 5 point bins">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>User minus critic · 5 point bins</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="catalog" />
+          </datasources>
+          <datasource-dependencies datasource="catalog">
+            <column datatype="string" name="[gap_bin]" role="dimension" type="nominal" />
+            <column datatype="integer" name="[release_id]" role="measure" type="quantitative" />
+            <column-instance column="[gap_bin]" derivation="None" name="[none:gap_bin:nk]" pivot="key" type="nominal" />
+            <column-instance column="[release_id]" derivation="Count" name="[cnt:release_id:qk]" pivot="key" type="quantitative" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[catalog].[cnt:release_id:qk]</rows>
+        <cols>[catalog].[none:gap_bin:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Lowest sales ratios · screened sample">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Lowest sales ratios · screened sample</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="shortlist" />
+          </datasources>
+          <datasource-dependencies datasource="shortlist">
+            <column datatype="real" name="[relative]" role="measure" type="quantitative" />
+            <column datatype="string" name="[release_label]" role="dimension" type="nominal" />
+            <column-instance column="[relative]" derivation="Avg" name="[avg:relative:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[release_label]" derivation="None" name="[none:release_label:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[shortlist].[none:release_label:nk]</rows>
+        <cols>[shortlist].[avg:relative:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Global share · fraction">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Global share · fraction</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="leaders" />
+          </datasources>
+          <datasource-dependencies datasource="leaders">
+            <column datatype="real" name="[share]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+            <column-instance column="[share]" derivation="Avg" name="[avg:share:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Publisher]" derivation="None" name="[none:Publisher:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[leaders].[none:Publisher:nk]</rows>
+        <cols>[leaders].[avg:share:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Genre concentration · 0 to 1">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Genre concentration · 0 to 1</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="leaders" />
+          </datasources>
+          <datasource-dependencies datasource="leaders">
+            <column datatype="real" name="[genre_hhi]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+            <column-instance column="[genre_hhi]" derivation="Avg" name="[avg:genre_hhi:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Publisher]" derivation="None" name="[none:Publisher:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[leaders].[none:Publisher:nk]</rows>
+        <cols>[leaders].[avg:genre_hhi:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Platform concentration · 0 to 1">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Platform concentration · 0 to 1</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="leaders" />
+          </datasources>
+          <datasource-dependencies datasource="leaders">
+            <column datatype="real" name="[platform_hhi]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+            <column-instance column="[platform_hhi]" derivation="Avg" name="[avg:platform_hhi:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Publisher]" derivation="None" name="[none:Publisher:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[leaders].[none:Publisher:nk]</rows>
+        <cols>[leaders].[avg:platform_hhi:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name="Mean million units per release">
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Mean million units per release</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource name="leaders" />
+          </datasources>
+          <datasource-dependencies datasource="leaders">
+            <column datatype="real" name="[mean_m]" role="measure" type="quantitative" />
+            <column datatype="string" name="[Publisher]" role="dimension" type="nominal" />
+            <column-instance column="[mean_m]" derivation="Avg" name="[avg:mean_m:qk]" pivot="key" type="quantitative" />
+            <column-instance column="[Publisher]" derivation="None" name="[none:Publisher:nk]" pivot="key" type="nominal" />
+          </datasource-dependencies>
+          <aggregation value="true" />
+        </view>
+        <style>
+          <style-rule element="worksheet">
+            <format attr="background-color" value="#102337" />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view />
+            <mark class="Bar" />
+            <encodings />
+            <style>
+              <style-rule element="mark">
+                <format attr="color" value="#20BBA8" />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[leaders].[none:Publisher:nk]</rows>
+        <cols>[leaders].[avg:mean_m:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="01 Executive overview">
+      <style />
+      <size minwidth="1360" maxwidth="1360" minheight="860" maxheight="860" />
+      <zones>
+        <zone id="1" name="Genre · million units" x="1000" y="1000" w="48500" h="48500" />
+        <zone id="2" name="Platform · million units" x="50500" y="1000" w="48500" h="48500" />
+        <zone id="3" name="Regional volume · millions" x="1000" y="50500" w="48500" h="48500" />
+        <zone id="4" name="Release cohorts · million units" x="50500" y="50500" w="48500" h="48500" />
+      </zones>
+    </dashboard>
+    <dashboard name="02 Regional markets">
+      <style />
+      <size minwidth="1360" maxwidth="1360" minheight="860" maxheight="860" />
+      <zones>
+        <zone id="1" name="Genre share · fraction" x="1000" y="1000" w="48500" h="48500" />
+        <zone id="2" name="Relative affinity · 1 means parity" x="50500" y="1000" w="48500" h="48500" />
+        <zone id="3" name="Platform units · millions" x="1000" y="50500" w="48500" h="48500" />
+        <zone id="4" name="Publisher concentration · HHI" x="50500" y="50500" w="48500" h="48500" />
+      </zones>
+    </dashboard>
+    <dashboard name="03 Consumer reception">
+      <style />
+      <size minwidth="1360" maxwidth="1360" minheight="860" maxheight="860" />
+      <zones>
+        <zone id="1" name="Users vs critics · points" x="1000" y="1000" w="48500" h="48500" />
+        <zone id="2" name="Log10 million units vs users" x="50500" y="1000" w="48500" h="48500" />
+        <zone id="3" name="User minus critic · 5 point bins" x="1000" y="50500" w="48500" h="48500" />
+        <zone id="4" name="Lowest sales ratios · screened sample" x="50500" y="50500" w="48500" h="48500" />
+      </zones>
+    </dashboard>
+    <dashboard name="04 Publisher strategy">
+      <style />
+      <size minwidth="1360" maxwidth="1360" minheight="860" maxheight="860" />
+      <zones>
+        <zone id="1" name="Global share · fraction" x="1000" y="1000" w="48500" h="48500" />
+        <zone id="2" name="Genre concentration · 0 to 1" x="50500" y="1000" w="48500" h="48500" />
+        <zone id="3" name="Platform concentration · 0 to 1" x="1000" y="50500" w="48500" h="48500" />
+        <zone id="4" name="Mean million units per release" x="50500" y="50500" w="48500" h="48500" />
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows source-height="860">
+    <window name="Genre · million units" class="worksheet" />
+    <window name="Platform · million units" class="worksheet" />
+    <window name="Regional volume · millions" class="worksheet" />
+    <window name="Release cohorts · million units" class="worksheet" />
+    <window name="Genre share · fraction" class="worksheet" />
+    <window name="Relative affinity · 1 means parity" class="worksheet" />
+    <window name="Platform units · millions" class="worksheet" />
+    <window name="Publisher concentration · HHI" class="worksheet" />
+    <window name="Users vs critics · points" class="worksheet" />
+    <window name="Log10 million units vs users" class="worksheet" />
+    <window name="User minus critic · 5 point bins" class="worksheet" />
+    <window name="Lowest sales ratios · screened sample" class="worksheet" />
+    <window name="Global share · fraction" class="worksheet" />
+    <window name="Genre concentration · 0 to 1" class="worksheet" />
+    <window name="Platform concentration · 0 to 1" class="worksheet" />
+    <window name="Mean million units per release" class="worksheet" />
+    <window name="01 Executive overview" class="dashboard" />
+    <window name="02 Regional markets" class="dashboard" />
+    <window name="03 Consumer reception" class="dashboard" />
+    <window name="04 Publisher strategy" class="dashboard" />
+  </windows>
+</workbook>

@@ -1,6 +1,8 @@
 # Gaming Market Intelligence
 
-**Where should a publisher test regional positioning, and which well-reviewed releases warrant a second look?** This study uses historical sales volume and review coverage to prioritize research into localization, product discovery and portfolio risk.
+A publisher looking at worldwide sales could easily miss how much the audience for a genre varies by market. In this December 2016 snapshot, role-playing games accounted for **27.4% of units sold in Japan**, compared with **7.5% in North America**. Japan’s share was higher across all three release periods.
+
+I used Python, SQL and Tableau to explore where a publisher might test a localized product, how much weight to give reviews, and which well-reviewed games deserve a closer look.
 
 [Executive brief](reports/executive.md) · [Statistical notebook](notebooks/reception.ipynb) · [Source and rights](reports/source.md) · [Dictionary](reports/dictionary.md) · [Quality report](reports/quality.json)
 
@@ -32,17 +34,47 @@ flowchart LR
  I --> J[Tableau XML draft]
 ```
 
-16,719 source records yield **16,715 title-platform-year releases**, 11,562 distinct title strings and 579 named publishers. Two missing names, an ambiguous undated Sonic record and the smaller of two Madden NFL 13 PS3 records were excluded. This conservative policy can discard legitimate volume. Different known years remain separate, even where the source repeats scores. Four post-snapshot years become null. 272 releases lack usable dates and remain in overall totals.
+**Why split the data?** A game released on two platforms counts as two releases. Keeping regional sales in a separate table lets us compare four markets without counting each release’s worldwide sales four times.
 
-Reported worldwide volume is 8,917.39 million units. The 66,860 regional records sum to 8,913.15 million. The difference is consistent with rounded estimates. Never sum global volume after expanding by region. Denominators for regional comparisons use the regional series.
+### What made it into the study?
 
-## Statistical design
+The source contains 16,719 records. After cleaning, **16,715 releases** remain, spanning **11,562 distinct title names** and **579 named publishers**. A title name is an imperfect proxy for a game because remakes can share a name.
 
-[Associations](reports/associations.csv) include separate genre and platform samples. Cells with fewer than 30 rated releases omit correlations. User ratings cover 45.4% and critics 48.7%. Full-sample Pearson r is 0.088 for users (95% interval 0.065–0.118) and 0.246 for critics (0.198–0.302). Percentile intervals use 1,000 title-cluster resamples with seed 418. Removing sales above the pooled 99th percentile raises r to 0.135 and 0.351. [Distributions](reports/distribution.csv) and [selection](reports/selection.csv) explain why raw correlations alone can mislead.
+<details>
+<summary>How I handled duplicates, uncertain dates and sales totals</summary>
 
-The screen divides global volume by median volume in the same genre, platform and year, requiring ten releases including the focal observation. The median resists blockbuster skew. A 30-review minimum limits very small samples, and 80 points is close to the user upper quartile of 82. Four groups cross ≥80 versus lower with ≥1× versus lower. Missing and thin samples stay unclassified. [Thirty threshold combinations](reports/sensitivity.csv) show dependence on these judgment calls.
+I excluded two unnamed records, an undated Sonic entry that overlapped a dated release, and the smaller of two Madden NFL 13 records for the same platform and year. This choice reduces the risk of double counting but may leave out some genuine sales.
 
-[Period comparisons](reports/periods.csv) track cumulative sales by release cohort. Neither install base nor annual sell-through is observed. Unequal observation time, missing channels, publisher aliases, post-release reviews and unmeasured promotion prevent causal claims or current forecasts. No predictive model was fitted.
+I kept releases from different known years separate, even when their review scores matched. Four dates fell after the snapshot, so I treated their years as unknown. All 272 releases without reliable dates still contribute to overall sales, but they sit out comparisons that depend on release year.
+
+The source reports 8,917.39 million units worldwide. Adding the 66,860 regional observations gives 8,913.15 million, a small discrepancy consistent with rounding. Regional shares use the regional totals throughout.
+
+</details>
+
+## How much weight should a publisher give reviews?
+
+User scores were available for only **45.4%** of releases. Those games sold a median of 280,000 copies, compared with 110,000 for games without user scores. An analysis restricted to reviewed games would therefore give a skewed picture of the catalog.
+
+To compare critics and players fairly, I first looked at the 7,015 releases where both groups had weighed in. Critic rankings tracked sales more closely, but reviews can come in after a game is already popular. These results cannot tell us how much an improved score would change sales.
+
+### Which games deserve a second look?
+
+I compared each release with the median seller in its own genre, platform and release year. That keeps a niche handheld title from being judged against a console blockbuster. A group needed at least ten releases, including the game being assessed.
+
+A score of 80 out of 100 sits close to the top quarter of user ratings. I required at least 30 reviews to reduce the influence of a handful of players. Of the **129** high-scoring releases below their group median, **42** sold less than half that benchmark. I would start there and check distribution, discounts and time on sale before recommending a marketing test.
+
+<details>
+<summary>Statistical checks and limitations</summary>
+
+The [association tables](reports/associations.csv) break out genres and platforms, with correlations shown for groups of at least 30 rated releases. Critic scores cover 48.7% of releases. Across available observations, Pearson’s r was 0.088 for users (95% interval 0.065–0.118) and 0.246 for critics (0.198–0.302).
+
+For each of 1,000 bootstrap samples, I kept releases with the same title together so that ports of one game would travel together in the analysis. The percentile intervals use seed 418. Removing sales above the 99th percentile raised the correlations to 0.135 and 0.351. See [distributions](reports/distribution.csv) and [review availability](reports/selection.csv).
+
+The four groups split at 80 points and at the sales median, with ties in the upper group. Releases without enough evidence remain unclassified. I tested [30 combinations of thresholds](reports/sensitivity.csv) to see how much the shortlist changed.
+
+[Release periods](reports/periods.csv) group cumulative sales by launch year. Older releases had more time to sell, and the source omits information about promotions, installed devices and some sales channels. Current investment decisions would need fresh evidence.
+
+</details>
 
 ## Reproduce locally
 

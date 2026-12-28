@@ -1,5 +1,7 @@
 # Gaming Market Intelligence
 
+**[Explore the four interactive dashboards on Tableau Public](https://public.tableau.com/app/profile/sanmita.babu/viz/GamingIntelligence/01Overview_1)** · No sign-in required
+
 A publisher looking at worldwide sales could easily miss how much the audience for a genre varies by market. In this December 2016 snapshot, role-playing games accounted for **27.4% of units sold in Japan**, compared with **7.5% in North America**. Japan’s share was higher across all three release periods.
 
 I used Python, SQL and Tableau to explore where a publisher might test a localized product, how much weight to give reviews, and which well-reviewed games deserve a closer look.
@@ -10,7 +12,7 @@ I used Python, SQL and Tableau to explore where a publisher might test a localiz
 
 [Download the Tableau workbook](tableau/Gaming%20Intelligence.twbx) · [Inspect the summary data and build instructions](tableau/public/) · [Validation notes](reports/tableau.md)
 
-Try selecting **RPG** in the upper-left chart on the Markets tab. The other charts narrow to that genre while keeping each region’s total as the denominator. Click the same bar again to bring the other genres back.
+Try selecting **RPG** in the upper-left chart on the **02Markets** tab. The other charts narrow to that genre while keeping each region’s total as the denominator. Click the same bar again to bring the other genres back.
 
 | [Overview](assets/overview.jpg) | [Regional markets](assets/markets.jpg) |
 |---|---|

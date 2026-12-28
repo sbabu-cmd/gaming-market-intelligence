@@ -1,3 +1,7 @@
+# Tableau Public verification
+
+I opened the [live workbook](https://public.tableau.com/app/profile/sanmita.babu/viz/GamingIntelligence/01Overview_1) in a signed-out browser and used the tab controls to visit Overview, Markets, Reception and Publishers. Each dashboard rendered four charts. The overview displayed 16,715 releases and 11,562 title names. The checks below cover desktop interactions.
+
 # Desktop validation
 
 I opened the packaged workbook in Tableau Desktop Public Edition on macOS and checked all four dashboard views in presentation mode. Tableau showed an upgrade notice for the XML format. The screenshots in assets came from the running application.

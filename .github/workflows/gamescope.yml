@@ -21,7 +21,7 @@ jobs:
           node-version: '22'
       - run: pip install -r requirements-gamescope.txt
       - run: |
-          for suite in warehouse language search recommend commercial evidence experiment api gates; do
+          for suite in warehouse language search neural recommend commercial evidence experiment api gates; do
             python -m unittest discover -s tests -p "test_${suite}.py" || exit 1
           done
       - run: node --test tests/*.test.mjs

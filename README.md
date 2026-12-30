@@ -2,6 +2,14 @@
 
 **[Explore the four interactive dashboards on Tableau Public](https://public.tableau.com/app/profile/sanmita.babu/viz/GamingIntelligence/01Overview_1)** · No sign-in required
 
+**[Try GameScope](https://gamescope-discovery.vercel.app)** · [Benchmark report](reports/gamescope.md) · [Architecture and setup](docs/gamescope.md) · [Product study](docs/product.md)
+
+GameScope explores a separate Steam snapshot. Try a sample search and switch between five ranking methods. Simple keyword matching led on 24 curated queries. Selecting **Played together** shows a different way to discover games from shared play history.
+
+[![GameScope discovery interface](reports/gamescope.png)](https://gamescope-discovery.vercel.app)
+
+## Historical market analysis
+
 A publisher looking at worldwide sales could easily miss how much the audience for a genre varies by market. In this December 2016 snapshot, role-playing games accounted for **27.4% of units sold in Japan**, compared with **7.5% in North America**. Japan’s share was higher across all three release periods.
 
 I used Python, SQL and Tableau to explore where a publisher might test a localized product, how much weight to give reviews, and which well-reviewed games deserve a closer look.
@@ -101,7 +109,7 @@ Use CPython 3.12 with curl and SQLite window functions. Run from repository root
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-gamescope.txt
 python src/acquire.py
 python src/prepare.py
 python src/query.py

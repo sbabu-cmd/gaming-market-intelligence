@@ -59,7 +59,11 @@ const map = new Map(games.map((g) => [g.id, g]));
 const api =
   location.hostname === "127.0.0.1" || location.hostname === "localhost";
 const lookup = async (path, params) => {
-  if (!api) return null;
+  if (!api) {
+    if (!location.hostname.endsWith(".vercel.app") || path !== "search")
+      return null;
+    path = "api/search";
+  }
   try {
     const r = await fetch(path + "?" + new URLSearchParams(params), {
       signal: AbortSignal.timeout(4500),

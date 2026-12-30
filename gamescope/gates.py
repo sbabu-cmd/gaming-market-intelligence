@@ -36,12 +36,12 @@ def run(record=False):
     files = sorted(
         [
             *Path("results").glob("*.json"),
-            *Path("web").glob("*"),
+            *Path("web").rglob("*"),
             Path("gamescope/sources.json"),
             Path("benchmarks/intents.json"),
         ]
     )
-    manifest = {str(p): digest(p) for p in files}
+    manifest = {str(p): digest(p) for p in files if p.is_file()}
     registry = Path("benchmarks/release.json")
     if record:
         registry.write_text(json.dumps(manifest, indent=2) + "\n")

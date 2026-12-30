@@ -1,0 +1,568 @@
+{
+  "train": 32757,
+  "test": 315,
+  "test_reviews": 170,
+  "paired": 129,
+  "human_kappa": {
+    "subject": 0.5873995834573044,
+    "polarity": 0.7154229810090159
+  },
+  "themes": [
+    [
+      "game",
+      "play",
+      "like",
+      "just",
+      "love",
+      "amazing"
+    ],
+    [
+      "good",
+      "good game",
+      "game good",
+      "really good",
+      "pretty good",
+      "really"
+    ],
+    [
+      "fun",
+      "fun game",
+      "mods",
+      "game fun",
+      "play",
+      "really"
+    ],
+    [
+      "10",
+      "10 10",
+      "game 10",
+      "recommend",
+      "10 recommend",
+      "10 game"
+    ],
+    [
+      "great",
+      "great game",
+      "community",
+      "game great",
+      "community great",
+      "great community"
+    ],
+    [
+      "vr",
+      "best",
+      "vr game",
+      "best vr",
+      "games",
+      "played"
+    ]
+  ],
+  "polarity": {
+    "majority": {
+      "accuracy": 0.5523809523809524,
+      "macro_f1": 0.23721881390593047,
+      "classes": [
+        "complaint",
+        "neutral",
+        "praise"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          87
+        ],
+        [
+          0,
+          0,
+          54
+        ],
+        [
+          0,
+          0,
+          174
+        ]
+      ],
+      "by_class": {
+        "complaint": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 87.0
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 54.0
+        },
+        "praise": {
+          "precision": 0.5523809523809524,
+          "recall": 1.0,
+          "f1-score": 0.7116564417177914,
+          "support": 174.0
+        }
+      }
+    },
+    "tfidf": {
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.611509683731906,
+      "classes": [
+        "complaint",
+        "neutral",
+        "praise"
+      ],
+      "matrix": [
+        [
+          54,
+          18,
+          15
+        ],
+        [
+          19,
+          28,
+          7
+        ],
+        [
+          16,
+          30,
+          128
+        ]
+      ],
+      "by_class": {
+        "complaint": {
+          "precision": 0.6067415730337079,
+          "recall": 0.6206896551724138,
+          "f1-score": 0.6136363636363636,
+          "support": 87.0
+        },
+        "neutral": {
+          "precision": 0.3684210526315789,
+          "recall": 0.5185185185185185,
+          "f1-score": 0.4307692307692308,
+          "support": 54.0
+        },
+        "praise": {
+          "precision": 0.8533333333333334,
+          "recall": 0.735632183908046,
+          "f1-score": 0.7901234567901234,
+          "support": 174.0
+        }
+      }
+    },
+    "minilm": {
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.6184114172267335,
+      "classes": [
+        "complaint",
+        "neutral",
+        "praise"
+      ],
+      "matrix": [
+        [
+          54,
+          17,
+          16
+        ],
+        [
+          14,
+          30,
+          10
+        ],
+        [
+          19,
+          29,
+          126
+        ]
+      ],
+      "by_class": {
+        "complaint": {
+          "precision": 0.6206896551724138,
+          "recall": 0.6206896551724138,
+          "f1-score": 0.6206896551724138,
+          "support": 87.0
+        },
+        "neutral": {
+          "precision": 0.39473684210526316,
+          "recall": 0.5555555555555556,
+          "f1-score": 0.46153846153846156,
+          "support": 54.0
+        },
+        "praise": {
+          "precision": 0.8289473684210527,
+          "recall": 0.7241379310344828,
+          "f1-score": 0.7730061349693251,
+          "support": 174.0
+        }
+      }
+    }
+  },
+  "subject": {
+    "majority": {
+      "accuracy": 0.20317460317460317,
+      "macro_f1": 0.04824726724462872,
+      "classes": [
+        "bugs",
+        "difficulty",
+        "gameplay",
+        "offtopic",
+        "other",
+        "story",
+        "verdict"
+      ],
+      "matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          15,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          63,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          21,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          64,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          10,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          134,
+          0,
+          0
+        ]
+      ],
+      "by_class": {
+        "bugs": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 8.0
+        },
+        "difficulty": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 15.0
+        },
+        "gameplay": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 63.0
+        },
+        "offtopic": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 21.0
+        },
+        "other": {
+          "precision": 0.20317460317460317,
+          "recall": 1.0,
+          "f1-score": 0.33773087071240104,
+          "support": 64.0
+        },
+        "story": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 10.0
+        },
+        "verdict": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 134.0
+        }
+      }
+    },
+    "tfidf": {
+      "accuracy": 0.47619047619047616,
+      "macro_f1": 0.4419171691304106,
+      "classes": [
+        "bugs",
+        "difficulty",
+        "gameplay",
+        "offtopic",
+        "other",
+        "story",
+        "verdict"
+      ],
+      "matrix": [
+        [
+          5,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          5,
+          0,
+          3,
+          3,
+          1,
+          2
+        ],
+        [
+          0,
+          7,
+          25,
+          8,
+          16,
+          2,
+          5
+        ],
+        [
+          0,
+          3,
+          2,
+          10,
+          4,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          12,
+          10,
+          25,
+          2,
+          11
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          2,
+          6,
+          1
+        ],
+        [
+          1,
+          2,
+          11,
+          18,
+          24,
+          4,
+          74
+        ]
+      ],
+      "by_class": {
+        "bugs": {
+          "precision": 0.625,
+          "recall": 0.625,
+          "f1-score": 0.625,
+          "support": 8.0
+        },
+        "difficulty": {
+          "precision": 0.23809523809523808,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.2777777777777778,
+          "support": 15.0
+        },
+        "gameplay": {
+          "precision": 0.4807692307692308,
+          "recall": 0.3968253968253968,
+          "f1-score": 0.43478260869565216,
+          "support": 63.0
+        },
+        "offtopic": {
+          "precision": 0.20408163265306123,
+          "recall": 0.47619047619047616,
+          "f1-score": 0.2857142857142857,
+          "support": 21.0
+        },
+        "other": {
+          "precision": 0.33783783783783783,
+          "recall": 0.390625,
+          "f1-score": 0.36231884057971014,
+          "support": 64.0
+        },
+        "story": {
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1-score": 0.46153846153846156,
+          "support": 10.0
+        },
+        "verdict": {
+          "precision": 0.7789473684210526,
+          "recall": 0.5522388059701493,
+          "f1-score": 0.6462882096069869,
+          "support": 134.0
+        }
+      }
+    },
+    "minilm": {
+      "accuracy": 0.5587301587301587,
+      "macro_f1": 0.48365665117400397,
+      "classes": [
+        "bugs",
+        "difficulty",
+        "gameplay",
+        "offtopic",
+        "other",
+        "story",
+        "verdict"
+      ],
+      "matrix": [
+        [
+          6,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          8,
+          2,
+          2,
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          9,
+          39,
+          1,
+          2,
+          5,
+          4
+        ],
+        [
+          2,
+          1,
+          1,
+          11,
+          1,
+          1,
+          4
+        ],
+        [
+          3,
+          5,
+          10,
+          7,
+          18,
+          7,
+          14
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          4,
+          10,
+          9,
+          10,
+          11,
+          6,
+          84
+        ]
+      ],
+      "by_class": {
+        "bugs": {
+          "precision": 0.3,
+          "recall": 0.75,
+          "f1-score": 0.42857142857142855,
+          "support": 8.0
+        },
+        "difficulty": {
+          "precision": 0.22857142857142856,
+          "recall": 0.5333333333333333,
+          "f1-score": 0.32,
+          "support": 15.0
+        },
+        "gameplay": {
+          "precision": 0.639344262295082,
+          "recall": 0.6190476190476191,
+          "f1-score": 0.6290322580645161,
+          "support": 63.0
+        },
+        "offtopic": {
+          "precision": 0.3548387096774194,
+          "recall": 0.5238095238095238,
+          "f1-score": 0.4230769230769231,
+          "support": 21.0
+        },
+        "other": {
+          "precision": 0.5625,
+          "recall": 0.28125,
+          "f1-score": 0.375,
+          "support": 64.0
+        },
+        "story": {
+          "precision": 0.3448275862068966,
+          "recall": 1.0,
+          "f1-score": 0.5128205128205128,
+          "support": 10.0
+        },
+        "verdict": {
+          "precision": 0.7850467289719626,
+          "recall": 0.6268656716417911,
+          "f1-score": 0.6970954356846473,
+          "support": 134.0
+        }
+      }
+    }
+  }
+}

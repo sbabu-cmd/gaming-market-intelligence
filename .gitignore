@@ -13,3 +13,10 @@ data/processed/*
 
 *.twbr
 !tableau/Gaming Intelligence.twbx
+.gamescope/
+node_modules/
+dist/
+.env*
+*.log
+*.pyc
+.ruff_cache/

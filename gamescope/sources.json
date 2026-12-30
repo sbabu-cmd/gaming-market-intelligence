@@ -1,0 +1,38 @@
+{
+  "games.csv": {
+    "url": "https://huggingface.co/datasets/FronkonGames/steam-games-dataset/resolve/f977f06c8474ae16a21f9f70cab2247c926738d8/games.csv",
+    "sha256": "ed7af9b3a8f73561fa327a03ba719abb165fe36dd920ed28a33e40ebc03d10c2"
+  },
+  "claims.jsonl": {
+    "url": "https://huggingface.co/datasets/Aureliolo/game-review-claims/resolve/dec62a256c12b768b0a0acd73a776ab1c8bf4e3e/claims.jsonl",
+    "sha256": "1040edb93614a5b2ae1edb9c9201fda9df623f54b37b96f30dab9ad0414aea27"
+  },
+  "review-facts.jsonl": {
+    "url": "https://huggingface.co/datasets/Aureliolo/game-review-claims/resolve/dec62a256c12b768b0a0acd73a776ab1c8bf4e3e/review-facts.jsonl",
+    "sha256": "5e15ac67340e631f18932957c10cefd0ee662c323359822fb31ebb30aef8bcc9"
+  },
+  "review-text.jsonl": {
+    "url": "https://huggingface.co/datasets/Aureliolo/game-review-claims/resolve/dec62a256c12b768b0a0acd73a776ab1c8bf4e3e/review-text.jsonl",
+    "sha256": "81e99f208d8f419293922ba3a404fba66c686d547c45a327401ed81b19e9cd66"
+  },
+  "gold.jsonl": {
+    "url": "https://huggingface.co/datasets/Aureliolo/game-review-claims/resolve/dec62a256c12b768b0a0acd73a776ab1c8bf4e3e/gold.jsonl",
+    "sha256": "06ad188d0f1a4156d4be93baa58f217b42b0c27e9b4624aa75aaed1027d36a15"
+  },
+  "cross-encoder.json": {
+    "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer.json",
+    "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "cross-encoder.onnx": {
+    "url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/onnx/model_quint8_avx2.onnx",
+    "sha256": "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9"
+  },
+  "sentence-transformers.json": {
+    "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+    "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+  },
+  "sentence-transformers.onnx": {
+    "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model_quint8_avx2.onnx",
+    "sha256": "b941bf19f1f1283680f449fa6a7336bb5600bdcd5f84d10ddc5cd72218a0fd21"
+  }
+}

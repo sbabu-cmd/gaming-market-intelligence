@@ -9,9 +9,6 @@ const docs = data.games.map((g) => {
 });
 const avg = docs.reduce((a, d) => a + d.terms.length, 0) / docs.length;
 export function rank(q, mode) {
-  if (!Object.hasOwn(data.examples, mode)) mode = "sql";
-  if (Object.hasOwn(data.examples[mode], q))
-    return { method: "recorded " + mode, ids: data.examples[mode][q] };
   const words = [...new Set(tokenize(q))];
   const bm = mode === "bm25";
   const matches = docs
@@ -33,11 +30,7 @@ export function rank(q, mode) {
     .filter((d) => d.score > 0)
     .sort((a, b) => b.score - a.score);
   return {
-    method: bm
-      ? "BM25 on titles and tags"
-      : mode === "sql"
-        ? "keyword matches"
-        : "keyword fallback · choose a sample for neural results",
+    method: bm ? "BM25 on titles and tags" : "keyword matches",
     ids: matches.slice(0, 50).map((d) => d.id),
   };
 }
@@ -47,7 +40,7 @@ export default function handler(req, res) {
     typeof q !== "string" ||
     !q.trim() ||
     q.length > 160 ||
-    typeof mode !== "string"
+    !["sql", "bm25"].includes(mode)
   )
     return res.status(400).json({ error: "Invalid query" });
   res.json(rank(q, mode));

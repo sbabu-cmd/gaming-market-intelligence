@@ -7,10 +7,13 @@
   "results/recommend.json": "0f8d1834ea31f3cff8c8021384e5b961414b49546b7b4fa6ce7bf8d08a28e53b",
   "results/search.json": "f2a07e30562b0fed5ceaca312a2a3084d7e94418854e6999b9d751fadcf63850",
   "results/warehouse.json": "cf14552cfa7ab98f155a149a06c5bf2bd8bd2fdf8bcabea303646e62ad905b1e",
-  "web/api/search.mjs": "ce2c85a0f038298172e53f7a6af3a44f551bf3b724db2342c5263eca8e9de665",
-  "web/app.mjs": "49a3fe55dfbb74aac5091aaec3d11b91ec43c6ea0fe46ef88e1094f98483826f",
-  "web/catalog.json": "cd71c547322ab6c03be10b4e5ae76cbeb79efb080a0d88eeb72313368bbc6a45",
+  "web/api/neural.py": "564510176f1819ae1b826362713ca748980877a76d506a0ee0e8347871b3716a",
+  "web/api/search.mjs": "dbb3506b985602738ac31c0ba6e6f03684bfba12e126210e96fd17a860a167ea",
+  "web/app.mjs": "6400d5651062caf74d9c1c57b76aff7e748563d9e0fc454c17fc949487ef3bba",
+  "web/catalog.json": "9ab17e661982d0a9f2df2f843e453b66e52babb298c4d8c60b7c07eb5a9f5ea0",
   "web/index.html": "c28b05f50737642ef3ffa3f74133699e323f966ed1db712e2688b5e597afaad1",
+  "web/requirements.txt": "baaff21a621e7b4891d659ed3532e54f0a9c8988664cc18752eb0ac4d3b2e267",
   "web/study.mjs": "70038d91811efaed7054620e664dea8c59fdd84003d17d96e32c9f42315e015f",
-  "web/style.css": "a460c843f1fcf2b6a0d0ffcb8845a141a104c9b73f7d4b4ff5b764819bf2ca2a"
+  "web/style.css": "a460c843f1fcf2b6a0d0ffcb8845a141a104c9b73f7d4b4ff5b764819bf2ca2a",
+  "web/vercel.json": "ccb297296dbed9b36caed93c6b1b718f45fa1de99d7fc333d2a88ea35370aa45"
 }

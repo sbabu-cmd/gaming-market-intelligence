@@ -1,0 +1,1 @@
+{"functions":{"api/neural.py":{"includeFiles":"inference/**","maxDuration":30}},"rewrites":[{"source":"/inference/:path*","destination":"/index.html"}]}

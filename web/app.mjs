@@ -62,11 +62,11 @@ const lookup = async (path, params) => {
   if (!api) {
     if (!location.hostname.endsWith(".vercel.app") || path !== "search")
       return null;
-    path = "api/search";
+    path = ["dense", "hybrid", "rerank"].includes(params.mode) ? "api/neural" : "api/search";
   }
   try {
     const r = await fetch(path + "?" + new URLSearchParams(params), {
-      signal: AbortSignal.timeout(4500),
+      signal: AbortSignal.timeout(30000),
     });
     return r.ok ? await r.json() : null;
   } catch {
@@ -169,7 +169,7 @@ $("all").onclick = () => {
   show(games, "Most reviewed");
 };
 $("all").click();
-const queries = Object.keys(examples.sql);
+const queries = examples;
 for (const q of queries) node($("ideas"), "option", q).value = q;
 let sample = 0;
 $("example").onclick = () => {
@@ -188,11 +188,11 @@ $("search").onsubmit = async (e) => {
   $("status").textContent = "Searching…";
   const live = await lookup("search", { q, mode });
   if (v !== version) return;
-  const ids = live?.ids || examples[mode][q];
+  const ids = live?.ids;
   if (ids)
     return show(
       ids.map((id) => map.get(id)),
-      live ? "API · " + live.method : "Recorded benchmark · " + mode,
+      "API · " + live.method,
     );
   const terms = q.toLowerCase().split(/\s+/);
   const matches = games.filter((g) =>
@@ -202,7 +202,7 @@ $("search").onsubmit = async (e) => {
   );
   show(
     matches,
-    "Local title & tag matches · use sample queries for all five models",
+    "Search service unavailable · local title and tag matches",
   );
 };
 for (const c of cards)

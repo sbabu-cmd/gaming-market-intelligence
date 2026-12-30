@@ -21,7 +21,7 @@ def export():
         for r in d.itertuples()
     ]
     methods = json.loads(Path("results/search.json").read_text())["methods"]
-    examples = {k: {r["q"]: r["ids"] for r in v["queries"]} for k, v in methods.items()}
+    examples = [r["q"] for r in methods["sql"]["queries"]]
     Path("web/catalog.json").write_text(
         json.dumps(
             dict(games=games, cards=cards(), examples=examples),

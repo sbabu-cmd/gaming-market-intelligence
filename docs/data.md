@@ -18,3 +18,7 @@ The catalog card describes published games, but the actual CSV also includes pla
 - **warehouse.db** contains current app names, counts and fingerprints. history records added, changed and removed IDs per manifest revision. The Parquet snapshot is immutable. A successful refresh advances CURRENT. A failed refresh leaves the previous snapshot readable. Rerun the builder to reconcile the index after interruption.
 
 Run the acquisition and build commands in the project README. To refresh, review the upstream schema and terms, pin a new revision and checksum, then compare [quality](../results/warehouse.json) before merging. Replays hash local inputs and skip unchanged downloads. Parquet is rebuilt for a changed manifest and SQLite applies only changed rows. To recover an older release, restore its pinned manifest and rerun acquisition and build. No automatic acceptance of upstream changes.
+
+## Interaction data
+
+[frankjc2022/steam-dataset](https://huggingface.co/datasets/frankjc2022/steam-dataset) carries MIT metadata. [The loader](../gamescope/recommend.py) pins the user_games Parquet revision and digest separately from the warehouse. It processes account IDs locally for grouping and exports aggregate scores and supported app pairs only. Keep the raw file out of source control. The public catalog uses factual app names, identifiers, limited tags, rounded vote percentages and counts. No store descriptions, images, review text or account identifiers are part of the export.

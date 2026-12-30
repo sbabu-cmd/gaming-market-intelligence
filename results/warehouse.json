@@ -1,0 +1,29 @@
+{
+  "snapshot": "6a192460cecbd6aa-v1",
+  "apps": 157332,
+  "missing": {
+    "app_id": 0,
+    "name": 3,
+    "genres": 8441,
+    "tags": 73366,
+    "features": 8969,
+    "up": 0,
+    "down": 0,
+    "publisher": 8865,
+    "released": 0,
+    "observed": 113851,
+    "price": 0,
+    "description": 8568,
+    "content": 148402,
+    "reviews": 0,
+    "positive_fraction": 74080
+  },
+  "reviews": 25134,
+  "matched_reviews": 24334,
+  "match_rate": 0.9681706055542293,
+  "review_apps": 69,
+  "matched_apps": 67,
+  "model_labels": 48788,
+  "human_labels": 762,
+  "repeated_model_spans": 593
+}

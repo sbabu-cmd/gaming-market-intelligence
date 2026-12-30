@@ -20,3 +20,4 @@ dist/
 *.log
 *.pyc
 .ruff_cache/
+.playwright-cli/

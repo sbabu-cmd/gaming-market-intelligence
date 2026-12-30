@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>GameScope · Discovery lab</title><link rel="stylesheet" href="style.css">
+<header><strong><b>◈</b> GameScope</strong><nav><a href="#lab">Evidence</a><a href="https://public.tableau.com/app/profile/sanmita.babu/viz/GamingIntelligence/01Overview_1">Tableau ↗</a></nav></header>
+<main><section class="hero"><canvas aria-hidden="true"></canvas><small>STEAM / DISCOVERY LAB</small><h1>Find your next game<span>.</span></h1>
+<p>Explore 3,000 games by title or tag, then follow the games people played together.</p></section>
+<form id="search"><input aria-label="Game or tag" id="query" placeholder="Try Portal, survival, or open world" maxlength="160" list="ideas"><datalist id="ideas"></datalist>
+<select id="mode" aria-label="Ranking method"><option value="sql">Keywords</option><option>bm25</option><option>dense</option><option>hybrid</option><option>rerank</option></select><button>Search ↗</button></form>
+<div class="line"><button id="all">Most reviewed</button><button id="saved">Saved</button><button id="example">Compare a sample query →</button></div>
+<p role="status" id="status">Loading catalog…</p><div id="results"></div><button id="more" hidden>Show more</button>
+<section id="lab"><small>RESEARCH NOTES</small><h2>Ask the evidence</h2><form id="ask"><input aria-label="Research question" id="question" placeholder="Choose a question below" maxlength="160" required><button>Ask</button></form><div id="choices" class="line"></div><p id="answer" aria-live="polite"></p></section>
+<details><summary>Optional study · Do explanations help?</summary><p>Join to randomly show or hide reasons for related games. This browser keeps your group and timestamps for displays, saves, store visits and related clicks. No study events leave your device automatically. Saved games are stored separately. Export for voluntary sharing or erase to withdraw.</p><button id="join">Join study</button> <button id="download">Export events</button> <button id="erase">Erase study</button></details>
+<footer><a href="https://github.com/sbabu-cmd/gaming-market-intelligence">Methods &amp; source code ↗</a> · Steam metadata via FronkonGames · Co-play via frankjc2022 · Unofficial snapshot</footer></main>
+<script type="module" src="app.mjs"></script></html>

@@ -1,0 +1,29 @@
+name: GameScope release checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 1'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements-gamescope.txt
+      - run: |
+          for suite in warehouse language search recommend commercial evidence experiment api gates; do
+            python -m unittest discover -s tests -p "test_${suite}.py" || exit 1
+          done
+      - run: node --test tests/study.test.mjs
+      - run: node --check web/app.mjs
+      - run: python -m gamescope.gates

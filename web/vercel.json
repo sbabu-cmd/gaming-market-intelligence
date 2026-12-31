@@ -1,1 +1,12 @@
-{"functions":{"api/neural.py":{"includeFiles":"inference/**","maxDuration":30}},"rewrites":[{"source":"/inference/:path*","destination":"/index.html"}]}
+{
+  "functions": {
+    "api/neural.py": {
+      "includeFiles": "inference/**",
+      "maxDuration": 30
+    }
+  },
+  "routes": [
+    {"src": "/inference(?:/.*)?", "dest": "/index.html", "status": 404},
+    {"handle": "filesystem"}
+  ]
+}

@@ -15,5 +15,5 @@
   "web/requirements.txt": "baaff21a621e7b4891d659ed3532e54f0a9c8988664cc18752eb0ac4d3b2e267",
   "web/study.mjs": "70038d91811efaed7054620e664dea8c59fdd84003d17d96e32c9f42315e015f",
   "web/style.css": "a460c843f1fcf2b6a0d0ffcb8845a141a104c9b73f7d4b4ff5b764819bf2ca2a",
-  "web/vercel.json": "ccb297296dbed9b36caed93c6b1b718f45fa1de99d7fc333d2a88ea35370aa45"
+  "web/vercel.json": "e61ee03a811955a363cc89c646dc8747f13ed804993acd896fa03148ea797d59"
 }

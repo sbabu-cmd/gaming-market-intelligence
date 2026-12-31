@@ -14,7 +14,7 @@ I compared five rankers on the same 3,000 heavily reviewed, tagged apps. The [24
 | Reciprocal rank fusion | .384 | 2.26 |
 | Cross-encoder reranking | .509 | 236.67 |
 
-nDCG gives more credit when a known target appears earlier. The paired query bootstrap interval for fusion minus BM25 ran from −.187 to +.080. A larger independently judged query set is the next test. Timing covers one warm pass on Apple silicon and excludes network time. See [per-query results](../results/search.json). The online API searches a shorter public title and tag index. Replay the sample queries for the exact offline rankings.
+nDCG gives more credit when a known target appears earlier. The paired query bootstrap interval for fusion minus BM25 ran from −.187 to +.080. A larger independently judged query set is the next test. Timing covers one warm pass on Apple silicon and excludes network time. See [per-query results](../results/search.json). The online API searches a shorter public title and tag index. The public app now ranks every query live. Its smaller index can produce different rankings from the offline benchmark.
 
 ## Recommendations
 
